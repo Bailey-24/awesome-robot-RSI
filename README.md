@@ -540,7 +540,7 @@ Uses execution records to identify missing laboratory skills, request human teac
 
 *Kehong Gong et al., TinyAstral v2, Figure 2. [Figure source](https://arxiv.org/html/2610.41216v2#S3.F2).*
 
-Coding agents improve a frozen teacher’s tools, memory and recovery, keeping edits that pass paired statistical tests. Teacher trajectories then train small robot agents that reuse the evolved harness.
+Improves a frozen teacher’s tools, memory and recovery through statistically gated harness edits, then distills its trajectories into small agents. The release now includes an AgileX Piper dual-arm adapter and four recorded real-robot episodes.
 
 [Paper](https://arxiv.org/abs/2610.41216) · [Code](https://github.com/Garfield-kh/TinyAstral)
 

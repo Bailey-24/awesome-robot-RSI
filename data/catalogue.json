@@ -1,7 +1,7 @@
 {
   "title": "Awesome Robot RSI",
   "description": "Recent papers on robot recursive self-improvement.",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "cutoff": "2026-07-01",
   "repository": "https://github.com/Bailey-24/awesome-robot-RSI",
   "papers": [
@@ -1876,7 +1876,7 @@
       "title": "TinyAstral: Transferring Self-Evolving Harnesses to Tiny Generalist Manipulation Agents",
       "date": "2026-10-30",
       "category": "Code & harness evolution",
-      "summary": "Coding agents improve a frozen teacher’s tools, memory and recovery, keeping edits that pass paired statistical tests. Teacher trajectories then train small robot agents that reuse the evolved harness.",
+      "summary": "Improves a frozen teacher’s tools, memory and recovery through statistically gated harness edits, then distills its trajectories into small agents. The release now includes an AgileX Piper dual-arm adapter and four recorded real-robot episodes.",
       "loop": "Read frozen-teacher execution trajectories → propose a harness edit → accept only after a pre-registered paired A/B gate → freeze the final harness → collect reasoning and recovery traces → distill small student policies.",
       "setting": "RoboTwin, Guava and LIBERO-Pro training simulations; unseen simulation benchmarks and SO-ARM101 demonstrations.",
       "evidence": "Humans predefine rules and budget; frontier coding agents propose harness edits. Table 1 reports teacher success from 33.4% at H1 to 63.6% at the final harness on 500 RoboTwin episodes, and 62.8% for the final 4B student. Students are trained separately for each harness version; teacher weights remain frozen. arXiv v2 dated November 12 clarifies Table 2 competitor protocols. Its author-run PyRUA-Lean-4B comparison uses that method’s official per-step success signal and 90-minute budget (46.0% on RoboTwin, 60.0% on LIBERO-Pro), while the TinyAstral strict protocol withholds that signal. These are paper comparisons, not official leaderboard metrics; no claim of matched protocol is made across those rows.",
@@ -1919,10 +1919,28 @@
         "https://arxiv.org/html/2610.41216v2",
         "https://arxiv.org/html/2610.41216v2#S3.F2",
         "https://arxiv.org/html/2610.41216v2#S4",
-        "https://github.com/Garfield-kh/TinyAstral/commit/8b21b1cb61889d647c2d68b2d068764f33f06d9a"
+        "https://github.com/Garfield-kh/TinyAstral/commit/8b21b1cb61889d647c2d68b2d068764f33f06d9a",
+        "https://github.com/Garfield-kh/TinyAstral/commit/74087dc54cb198c1f63d373c755fcdb55c552a5c",
+        "https://github.com/Garfield-kh/TinyAstral/blob/131d2a902a0c14088508e557fa3c4be443de5af2/embodiments/piper/README.md",
+        "https://github.com/Garfield-kh/TinyAstral/blob/131d2a902a0c14088508e557fa3c4be443de5af2/tests/equiv_piper.py",
+        "https://github.com/Garfield-kh/TinyAstral/blob/131d2a902a0c14088508e557fa3c4be443de5af2/NOTICE"
       ],
       "foundational": false,
-      "updated": "2026-11-12"
+      "updated": "2026-11-12",
+      "related_releases": [
+        {
+          "date": "2026-11-29",
+          "name": "AgileX Piper dual-arm adaptation and recorded episodes",
+          "source": "https://github.com/Garfield-kh/TinyAstral/commit/74087dc54cb198c1f63d373c755fcdb55c552a5c",
+          "code": "https://github.com/Garfield-kh/TinyAstral/tree/131d2a902a0c14088508e557fa3c4be443de5af2/embodiments/piper",
+          "documentation": "https://github.com/Garfield-kh/TinyAstral/blob/131d2a902a0c14088508e557fa3c4be443de5af2/embodiments/piper/README.md",
+          "records": "https://github.com/Garfield-kh/TinyAstral/tree/131d2a902a0c14088508e557fa3c4be443de5af2/embodiments/piper/examples/episodes",
+          "note": "Actual calibration scripts, robot-side control code, planner/tool adapter and four valid episode-log files were inspected. The author reports deploying the released TinyAstral-4B without retraining, with three RGB-D cameras and SAM3. The bimanual H* system-prompt text is unchanged, while robot-specific calibration and motion tools are new; do not claim the entire robot harness is unchanged. The four demonstrations are not a controlled success-rate evaluation or a new RSI round. No new model checkpoint, training dataset or official RoboDojo result is announced.",
+          "verification": "Static extraction from the pinned bimanual planner confirms a 12,075-character SYSTEM prompt with MD5 prefix b2ef1070, matching the author adapter check. All four published episode logs were downloaded and parsed. No model inference, robot execution or full offline episode replay was performed.",
+          "limitations": "Published episode snapshots contain RGB images; depth frames and SAM3 masks are not included. One cross-sorting episode resumes after a connection failure, with a roughly fourteen-minute pause removed and marked in the video. Example calibration applies to the recording robot. Dependencies include separately licensed pyAgxArm and Orbbec SDK; upstream NOTICE attributes example calibration/records to Apache-2.0, without changing the original paper-figure license."
+        }
+      ],
+      "checked_at": "2026-11-29"
     },
     {
       "id": "gym-anything-robotics",
