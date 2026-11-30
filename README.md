@@ -26,7 +26,7 @@ Studies robot harness design at scale, including pre-test evolution that revises
 
 *Xiang Li et al., solve, Figure 2. [Figure source](https://arxiv.org/html/2611.34750v1#S1.F2).*
 
-Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2611.34750)
 
@@ -88,6 +88,30 @@ Uses coding agents to repair executable simulation reconstructions from replay f
 
 [Data](https://huggingface.co/datasets/RobbinWang123/DemoFoundry) · [Models](https://huggingface.co/RobbinWang123/demofoundry-h3) · [Project](https://robbinw.github.io/DemoFoundry-Web)
 
+### RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills
+
+**First release:** 2026-11-25
+
+![RegHarness Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/regharness.png)
+
+*Shengming Liu et al., RegHarness, Figure 2. [Figure source](https://arxiv.org/html/2611.33739v1#S1.F2).*
+
+Governs which robot actions and skill revisions are retained. Between runs, failure logs guide reusable skill repairs that are tested offline and enabled by the authors.
+
+[Paper](https://arxiv.org/abs/2611.33739)
+
+### Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1
+
+**First release:** 2026-11-25
+
+![Artificial Analysis AA-Robotics-Sim practice workflow: five scene episodes feed camera observations to a language model that writes reusable notes, code and skills.](assets/papers/aa-robotics-sim.png)
+
+*Artificial Analysis, AA-Robotics-Sim v0.1, practice workflow. [Figure source](https://artificialanalysis.ai/articles/aa-robotics-sim#how-it-works).*
+
+Evaluates simulated humanoid agents after five practice episodes per task. Only their written notes, code and skills carry into fresh evaluation runs with new scenes.
+
+[Paper](https://artificialanalysis.ai/articles/aa-robotics-sim)
+
 ### RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation
 
 **First release:** 2026-11-24
@@ -115,6 +139,58 @@ Develops dexterous manipulation programs through parallel exploration, distillat
 [Paper](https://arxiv.org/abs/2611.33144)
 
 [Project](https://vme0522.github.io/PyRUA-Dex/)
+
+### Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation
+
+**First release:** 2026-11-24
+
+![Boundary-Aware Policy Learning Figure 3: original method overview showing the execution-feedback and learning workflow.](assets/papers/bapl.png)
+
+*Kaipeng Fang et al., Boundary-Aware Policy Learning, Figure 3. [Figure source](https://arxiv.org/html/2611.32238v1#S2.F3).*
+
+Expands the states from which a manipulation policy can take over from an agent. Successful agent–policy rollouts become training data, allowing later handoffs to happen earlier with fewer agent calls.
+
+[Paper](https://arxiv.org/abs/2611.32238)
+
+[Project](https://kaipengfang.github.io/bapl-agentic-manip)
+
+### MARGIN: A Risk-Aware Agent for Robot Program Refinement
+
+**First release:** 2026-11-24
+
+![MARGIN Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/margin.png)
+
+*Hongbo Duan et al., MARGIN, Figure 2. [Figure source](https://arxiv.org/html/2611.32093v1#S1.F2).*
+
+Uses near misses in successful rollouts to identify fragile robot programs and guide further repairs. Revisions must preserve development success while increasing execution headroom; safe racing reduces evaluation cost.
+
+[Paper](https://arxiv.org/abs/2611.32093)
+
+### RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments
+
+**First release:** 2026-11-24
+
+![RESET Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/reset.png)
+
+*Zheng Sun et al., RESET, Figure 2. [Figure source](https://arxiv.org/html/2611.31894v1#S1.F2).*
+
+Reconstructs and verifies a practice world from one real demonstration, then improves modular robot programs from per-stage failures. The world and fixed criterion transfer across embodiments, while frozen programs execute without language-model calls.
+
+[Paper](https://arxiv.org/abs/2611.31894) · [Code](https://github.com/ZainZh/RESET)
+
+[Project](https://zainzh.github.io/RESET/)
+
+### SkillHarness: Execution-Aware Coordination with Plug-and-Play Skills for Long-Horizon Traversal
+
+**First release:** 2026-11-24
+
+![SkillHarness Figure 1: event-triggered reasoning and guarded skill execution, with an offline logs–review–replay–adopt refinement path.](assets/papers/skillharness.png)
+
+*Bailin He et al., SkillHarness, Figure 1. [Figure source](https://arxiv.org/html/2611.32186v1#S3.F1).*
+
+Uses failed traversal logs to revise and replay-test the prompts and rules governing a fixed locomotion skill library. Adopted configurations persist into later runs, while online checks constrain when skills may switch.
+
+[Paper](https://arxiv.org/abs/2611.32186)
 
 ### Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness
 
@@ -172,6 +248,42 @@ Retains map-grounded spatial memory built during exploration and reuses it acros
 
 [Project](https://zju3dv.github.io/SuperNav-1.5/)
 
+### Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation
+
+**First release:** 2026-11-23
+
+![Robo-MOPD Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/robo-mopd.png)
+
+*Xinxin Liu et al., Robo-MOPD, Figure 2. [Figure source](https://arxiv.org/html/2611.30997v1#S3.F2).*
+
+Trains one generalist robot planner on its own closed-loop simulation rollouts, supervised token by token by domain-specific teachers. Repeated rollout collection and weight updates consolidate skills across incompatible robot interfaces.
+
+[Paper](https://arxiv.org/abs/2611.30997)
+
+### Calibrating World Action Models: From Adaptive System 2 Takeover to Self-Evolution
+
+**First release:** 2026-11-23
+
+![Judgment-in-the-Loop Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/jil.png)
+
+*Wenhao Li et al., Judgment-in-the-Loop, Figure 2. [Figure source](https://arxiv.org/html/2611.30188v1#S2.F2).*
+
+Learns a confidence judge from rollout outcomes to decide when a world-action model needs agent intervention. Successful takeover experience then updates the action model, with anchoring and confidence gates to protect existing skills.
+
+[Paper](https://arxiv.org/abs/2611.30188)
+
+### Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation
+
+**First release:** 2026-11-23
+
+![Agent on Guard Figure 1: original method overview showing the execution-feedback and learning workflow.](assets/papers/agent-on-guard.png)
+
+*Gengming Cui et al., Agent on Guard, Figure 1. [Figure source](https://arxiv.org/html/2611.30101v1#S1.F1).*
+
+Improves when an agent should interrupt a frozen policy, how it recovers and when control should return. Downstream progress and recurring failures refine reusable recovery skills and handoff conditions under physical time constraints.
+
+[Paper](https://arxiv.org/abs/2611.30101)
+
 ### EvoTER: Evolving Embodied Agents via Tool-Use Experience and Reflection
 
 **First release:** 2026-11-20
@@ -200,6 +312,68 @@ Rewrites a frozen navigation model’s harness using execution logs and failure 
 
 [Project](https://daiguangzhao.github.io/NavRSI)
 
+### Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation
+
+**First release:** 2026-11-20
+
+![Embodied-Harness Figure 1: original method overview showing the execution-feedback and learning workflow.](assets/papers/embodied-harness.png)
+
+*Zhenxuan Fan et al., Embodied-Harness v2, Figure 1. [Figure source](https://arxiv.org/html/2611.27689v2#S2.F1).*
+
+Uses an Actor to execute robot tasks and a Reflector to turn observed failures into reusable guidance. Hierarchical memory retains experience while successive attempts refine the execution harness without weight updates.
+
+[Paper](https://arxiv.org/abs/2611.27689)
+
+[Project](https://embodied-harness.github.io/)
+
+### γ-Scape: An Agent-Centric World for Mobile Embodied Intelligence
+
+**First release:** 2026-11-20
+
+![γ-Scape Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/gamma-scape.png)
+
+*Xiaotao Zhang et al., γ-Scape, Figure 2. [Figure source](https://arxiv.org/html/2611.27306v1#S3.F2).*
+
+Provides mobile-manipulation tasks, execution traces and goal evaluators for experience-driven development. Its case studies retain failure records and use them to revise executable programs for later runs.
+
+[Paper](https://arxiv.org/abs/2611.27306)
+
+### Alignment Drives Reuse: Learning Generalizable Robot-Use Agents from Heterogeneous Experience
+
+**First release:** 2026-11-19
+
+![UniCraft Figure 3: original method overview showing the execution-feedback and learning workflow.](assets/papers/unicraft.png)
+
+*Ziyue Wang et al., UniCraft, Figure 3. [Figure source](https://arxiv.org/html/2611.26376v1#S3.F3).*
+
+Aligns robot interfaces and geometric conventions so experience from different embodiments can improve one shared skillset. Validated skill and orchestration updates persist, then remain frozen during transfer to new robots and tasks.
+
+[Paper](https://arxiv.org/abs/2611.26376)
+
+### EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL
+
+**First release:** 2026-11-19
+
+![EmbodyAgent Figure 1: original method overview showing the execution-feedback and learning workflow.](assets/papers/embodyagent.png)
+
+*Wei Dai et al., EmbodyAgent, Figure 1. [Figure source](https://arxiv.org/html/2611.26196v1#S3.F1).*
+
+Post-trains a code-writing robot agent with successful teacher traces followed by online reinforcement learning. Task outcomes and runtime-error penalties update the student while failure-category monitoring stabilizes executable-code learning.
+
+[Paper](https://arxiv.org/abs/2611.26196)
+
+### A²-VLA: Adapting Vision-Language-Action Policies to New Tools through Agentic Affordance Discovery
+
+**First release:** 2026-11-19
+
+![A²-VLA Figure 2: original method overview showing the execution-feedback and learning workflow.](assets/papers/a2-vla.png)
+
+*Chenyuan Zhou et al., A²-VLA, Figure 2. [Figure source](https://arxiv.org/html/2611.25656v1#S4.F2).*
+
+Tests and revises hypotheses about a tool’s functional geometry in reconstructed scenes. Validated affordance-extraction procedures accumulate in a reusable library and condition a VLA policy for unseen tools.
+
+[Paper](https://arxiv.org/abs/2611.25656)
+
 ### RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop
 
 **First release:** 2026-11-18
@@ -213,6 +387,20 @@ Benchmarks agents that revise robot hardware, motor programs and simulator code 
 [Paper](https://arxiv.org/abs/2611.23855) · [Code](https://github.com/ghadinehme/RoboBuilder)
 
 [Data](https://huggingface.co/datasets/DeCoDELab/RoboBuilder) · [Project](https://ghadinehme.com/robobuilder.github.io/)
+
+### InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation
+
+**First release:** 2026-11-17
+
+![InteractVLA Figure 3: original method overview showing the execution-feedback and learning workflow.](assets/papers/interactvla.png)
+
+*Chen Zhao et al., InteractVLA, Figure 3. [Figure source](https://arxiv.org/html/2611.22584v1#S1.F3).*
+
+Makes a frozen VLA geometrically steerable and exposes predicted motion for agent inspection. Across practice attempts, execution feedback improves reusable target-setting and motion-correction programs.
+
+[Paper](https://arxiv.org/abs/2611.22584) · [Code](https://github.com/LingwuPro/InteractVLA)
+
+[Project](https://lingwupro.github.io/InteractVLA/)
 
 ### Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -598,7 +786,7 @@ Technical report date; the project was announced on 2026-10-17.
 
 *Manifold AI Team, R²SI technical report, Figure 1. [Figure source](https://r2si.worldscape.io/report.pdf#page=2).*
 
-Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (w/o Open) #1 · Score 45.93 · Success 37.31% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (Separate; w/o Open) #1 · Score 45.93 · Success 37.31% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://r2si.worldscape.io/report.pdf)
 
@@ -640,7 +828,7 @@ Evaluates how robot agents improve across repeated attempts, measuring learning 
 
 *Hongcheng Gao, Jianshu Zeng et al., HexaShell v3, Figure 2. CC BY 4.0. [Figure source](https://arxiv.org/html/2610.23479v3#S2.F2).*
 
-Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell-Preview; w/o Open) Unranked* · Score 51.98 · Success 44.75% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell-Preview; Separate; w/o Open) Unranked* · Score 51.98 · Success 44.75% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.23479) · [Code](https://github.com/HexaFuture/HexaShell)
 
@@ -694,7 +882,7 @@ Keeps revisable user and scene memory for personalized robot assistance. Reflect
 
 *SenseNova et al., embodied-intelligence report, Figure 2. [Figure source](https://arxiv.org/html/2610.22471v2#S2.F2).*
 
-Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.22471) · [Code](https://github.com/OpenSenseNova/SenseNova-RoboRSI)
 
@@ -708,7 +896,7 @@ Studies how training-set experience becomes frozen knowledge packages for robot 
 
 *Wenyi Li et al., EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence. Core method figure from the official paper/project. [Figure source](https://lab.einsia.ai/embodiedevo/).*
 
-Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.18867) · [Code](https://github.com/Einsia/EmbodiedEvo)
 
@@ -826,7 +1014,7 @@ Reconstructs tasks in simulation, improves a shared skill library through practi
 
 *Ruiyang Si, Jianxin Bi et al., PyRUA-Lean, Figure 2. [Figure source](https://arxiv.org/html/2610.01939v1/method_red.svg).*
 
-Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-11-27).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.01939) · [Code](https://github.com/DAGroup-PKU/PyRUA-Lean)
 

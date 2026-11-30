@@ -796,3 +796,167 @@ All figures are authentic method/overview figures from the linked official paper
 - Original asset: https://arxiv.org/html/2611.33144v1/fig-method.png
 - Original license: https://creativecommons.org/licenses/by/4.0/
 - Changes: none; original author asset downloaded unchanged.
+
+## regharness
+
+- File: [regharness.png](papers/regharness.png)
+- Paper: [RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills](https://arxiv.org/abs/2611.33739)
+- Credit: Shengming Liu et al., RegHarness, Figure 2.
+- Authors: Shengming Liu, Yunyi Gao, Xinyi Wang, Jianyong Sun, Shuai Wang, Yi Deng, Li Chenye, Mingcai Zhou, Sim Kuan Goh.
+- Source: https://arxiv.org/html/2611.33739v1#S1.F2
+- Original asset: https://arxiv.org/html/2611.33739v1/fig2_overview.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## bapl
+
+- File: [bapl.png](papers/bapl.png)
+- Paper: [Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation](https://arxiv.org/abs/2611.32238)
+- Credit: Kaipeng Fang et al., Boundary-Aware Policy Learning, Figure 3.
+- Authors: Kaipeng Fang, Yuhao Wang, Ji Zhang, Yunsong Zhou, Jingkuan Song, Lianli Gao.
+- Source: https://arxiv.org/html/2611.32238v1#S2.F3
+- Original asset: https://arxiv.org/html/2611.32238v1/overview_fig2.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## margin
+
+- File: [margin.png](papers/margin.png)
+- Paper: [MARGIN: A Risk-Aware Agent for Robot Program Refinement](https://arxiv.org/abs/2611.32093)
+- Credit: Hongbo Duan et al., MARGIN, Figure 2.
+- Authors: Hongbo Duan, Fan Du, Haipeng Luo, Bin Qian, Zichao Nie, Yilin Mi, Yaopeng Tian, Jiake Tian, Siyuan Liu, Yan Gao, Fangming Liu, Xueqian Wang.
+- Source: https://arxiv.org/html/2611.32093v1#S1.F2
+- Original asset: https://arxiv.org/pdf/2611.32093v1#page=2
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: Rendered only the original Figure 2 from canonical v1 PDF page 2 at 216 dpi, crop (65, 78, 547, 256) PDF points. No redrawing or content changes.
+
+## reset
+
+- File: [reset.png](papers/reset.png)
+- Paper: [RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments](https://arxiv.org/abs/2611.31894)
+- Credit: Zheng Sun et al., RESET, Figure 2.
+- Authors: Zheng Sun, Zhuo Li, Zhihao Li, Hengyi Sim, Ge Wang, Ziyue Zhu, Mingkai Jia, Fei Chen.
+- Source: https://arxiv.org/html/2611.31894v1#S1.F2
+- Original asset: https://arxiv.org/html/2611.31894v1/figures/method.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## robo-mopd
+
+- File: [robo-mopd.png](papers/robo-mopd.png)
+- Paper: [Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation](https://arxiv.org/abs/2611.30997)
+- Credit: Xinxin Liu et al., Robo-MOPD, Figure 2.
+- Authors: Xinxin Liu, Anh Dao, Wenrui Bao, Rafid Ahmed, Bingxin Xu, Ming Li, Chen Chen, Yuzhang Shang.
+- Source: https://arxiv.org/html/2611.30997v1#S3.F2
+- Original asset: https://arxiv.org/html/2611.30997v1/robo_mopd_overview.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## jil
+
+- File: [jil.png](papers/jil.png)
+- Paper: [Calibrating World Action Models: From Adaptive System 2 Takeover to Self-Evolution](https://arxiv.org/abs/2611.30188)
+- Credit: Wenhao Li et al., Judgment-in-the-Loop, Figure 2.
+- Authors: Wenhao Li, Yu Han, Xiu Su, Dehao Wu, Keke Huang, Shan You, Fei Wang, Chang Xu.
+- Source: https://arxiv.org/html/2611.30188v1#S2.F2
+- Original asset: https://arxiv.org/html/2611.30188v1/method.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## agent-on-guard
+
+- File: [agent-on-guard.png](papers/agent-on-guard.png)
+- Paper: [Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation](https://arxiv.org/abs/2611.30101)
+- Credit: Gengming Cui et al., Agent on Guard, Figure 1.
+- Authors: Gengming Cui, Mingfei Han, Jiawei Zhang, Mozheng Liao, Yunkai Guo, Minghao Jin, Tingwen Du, Salman Khan, Xiaojun Chang, Zhihui Li.
+- Source: https://arxiv.org/html/2611.30101v1#S1.F1
+- Original asset: https://arxiv.org/html/2611.30101v1/overview.png
+- Original license: https://creativecommons.org/licenses/by-nc-sa/4.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## embodied-harness
+
+- File: [embodied-harness.png](papers/embodied-harness.png)
+- Paper: [Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation](https://arxiv.org/abs/2611.27689)
+- Credit: Zhenxuan Fan et al., Embodied-Harness v2, Figure 1.
+- Authors: Zhenxuan Fan, Zhuoya Wang, Yuqian Yuan, Wenqiao Zhang, Juncheng Li, Jun Xiao, Siliang Tang, Yueting Zhuang.
+- Source: https://arxiv.org/html/2611.27689v2#S2.F1
+- Original asset: https://arxiv.org/html/2611.27689v2/Embodied-Harness.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## unicraft
+
+- File: [unicraft.png](papers/unicraft.png)
+- Paper: [Alignment Drives Reuse: Learning Generalizable Robot-Use Agents from Heterogeneous Experience](https://arxiv.org/abs/2611.26376)
+- Credit: Ziyue Wang et al., UniCraft, Figure 3.
+- Authors: Ziyue Wang, Yaopeng Yang, Liyi Zhou.
+- Source: https://arxiv.org/html/2611.26376v1#S3.F3
+- Original asset: https://arxiv.org/pdf/2611.26376v1#page=5
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: Rendered only the original Figure 3 from canonical v1 PDF page 5 at 216 dpi, crop (65, 72, 291, 208) PDF points. This preserves the legibility of the original vector text; no redrawing.
+
+## embodyagent
+
+- File: [embodyagent.png](papers/embodyagent.png)
+- Paper: [EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL](https://arxiv.org/abs/2611.26196)
+- Credit: Wei Dai et al., EmbodyAgent, Figure 1.
+- Authors: Wei Dai, Jinkun Liu, Jiayi Chen, Han Liu, Wenbo Ding, Shaolun Huang.
+- Source: https://arxiv.org/html/2611.26196v1#S3.F1
+- Original asset: https://arxiv.org/html/2611.26196v1/pipeline_v2.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## a2-vla
+
+- File: [a2-vla.png](papers/a2-vla.png)
+- Paper: [A²-VLA: Adapting Vision-Language-Action Policies to New Tools through Agentic Affordance Discovery](https://arxiv.org/abs/2611.25656)
+- Credit: Chenyuan Zhou et al., A²-VLA, Figure 2.
+- Authors: Chenyuan Zhou, Zibo Wang, Chaoyi Huang, Zhiyuan Li, Yong-Lu Li.
+- Source: https://arxiv.org/html/2611.25656v1#S4.F2
+- Original asset: https://arxiv.org/html/2611.25656v1/figure2_method_pipeline.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## interactvla
+
+- File: [interactvla.png](papers/interactvla.png)
+- Paper: [InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation](https://arxiv.org/abs/2611.22584)
+- Credit: Chen Zhao et al., InteractVLA, Figure 3.
+- Authors: Chen Zhao, Zipeng Ye, Shifeng Bao, Yihan Lin, Haitao Shen, Yining Luo, Yuchen Xie, Jing Zhang.
+- Source: https://arxiv.org/html/2611.22584v1#S1.F3
+- Original asset: https://arxiv.org/html/2611.22584v1/cvpr-main.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## gamma-scape
+
+- File: [gamma-scape.png](papers/gamma-scape.png)
+- Paper: [γ-Scape: An Agent-Centric World for Mobile Embodied Intelligence](https://arxiv.org/abs/2611.27306)
+- Credit: Xiaotao Zhang et al., γ-Scape, Figure 2.
+- Authors: Xiaotao Zhang, Lin Qian, Hao Zhang, Xuanrui Cui, Yuehao Huang, Yunzi Wu, Yucheng Deng, Jiankun Dong, Hujun Yin, Xinhai Li, Chenjia Bai, Xuelong Li.
+- Source: https://arxiv.org/html/2611.27306v1#S3.F2
+- Original asset: https://arxiv.org/html/2611.27306v1/figure2_mechanisms_layout_v2.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: None; original author asset downloaded unchanged.
+
+## aa-robotics-sim
+
+- File: [aa-robotics-sim.png](papers/aa-robotics-sim.png)
+- Report: [Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1](https://artificialanalysis.ai/articles/aa-robotics-sim)
+- Credit: Artificial Analysis, AA-Robotics-Sim v0.1, practice workflow.
+- Source: https://artificialanalysis.ai/articles/aa-robotics-sim#how-it-works
+- Original diagram: the interactive Practice state in the official article methodology.
+- Original license: no open reuse license stated; copyright remains with Artificial Analysis. The repository MIT license does not relicense this diagram.
+- Changes: captured only the original diagram, using Chromium at viewport 1600×1100 and device scale 1.5. No redrawing or content changes.
+
+## skillharness
+
+- File: [skillharness.png](papers/skillharness.png)
+- Paper: [SkillHarness: Execution-Aware Coordination with Plug-and-Play Skills for Long-Horizon Traversal](https://arxiv.org/abs/2611.32186)
+- Credit: Bailin He et al., SkillHarness, Figure 1.
+- Authors: Bailin He, Xiting Zhao, Kang Wang, Xinyu Zhou, Yongxing Cui, Haojie Liu, Qiao Sun, Hongyan Zhang, Wenqiang Zhang.
+- Source: https://arxiv.org/html/2611.32186v1#S3.F1
+- Original asset: https://arxiv.org/html/2611.32186v1/fr.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Changes: none; original author image downloaded unchanged.
