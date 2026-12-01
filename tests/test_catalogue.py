@@ -85,6 +85,20 @@ class RendererTests(unittest.TestCase):
         scoped = labelled.replace('(HexaShell-Preview)', '(HexaShell-Preview; w/o Open)')
         self.assertIn(scoped, builder.render_html(data))
         self.assertIn(scoped, builder.render_readme(data))
+        data['leaderboard']['rows'].append({
+            'name': 'HexaShell', 'rank': None, 'ranking_status': 'unranked',
+            'score': 89.80, 'success_rate': 87.52,
+            'links': {'paper': paper['links']['paper']},
+        })
+        paper['leaderboard_label'] = 'HexaShell'
+        current = ('RoboDojo-Sim Agent (HexaShell; w/o Open) Unranked* '
+                   '· Score 89.80 · Success 87.52% (2026-10-28).')
+        for rendered in (builder.render_html(data), builder.render_readme(data)):
+            self.assertIn(current, rendered)
+            self.assertNotIn('Score 53.18', rendered)
+        # The same paper can still explicitly select the historical Preview.
+        paper['leaderboard_label'] = 'HexaShell-Preview'
+        self.assertIn(scoped, builder.render_readme(data))
         paper['links']['paper'] = 'https://example.org/another-paper'
         self.assertEqual(builder.leaderboard_note(paper, data['leaderboard']), '')
 

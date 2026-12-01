@@ -18,6 +18,8 @@ The build presents Paper and Code first, then available Data and Models, followe
 
 Record the benchmark, track, ordering metric, check date, official update date, and source with every snapshot. RoboDojo Score and Success Rate are separate metrics. Preserve official names and values; do not infer a research paper or RSI mechanism from a high leaderboard rank. Keep baseline systems distinct from RSI methods. Show verified ranks and scores only in the corresponding paper summary; do not render a separate leaderboard table. Respect `excluded_papers`; never automatically re-add an explicitly removed paper.
 
+When a paper covers multiple leaderboard entries, set `leaderboard_label` to the exact system name to select its current or Preview metrics.
+
 ## Validate and build
 
 From the repository root:

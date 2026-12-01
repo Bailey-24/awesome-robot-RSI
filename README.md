@@ -26,7 +26,7 @@ Studies robot harness design at scale, including pre-test evolution that revises
 
 *Xiang Li et al., solve, Figure 2. [Figure source](https://arxiv.org/html/2611.34750v1#S1.F2).*
 
-Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2611.34750)
 
@@ -122,9 +122,9 @@ Evaluates simulated humanoid agents after five practice episodes per task. Only 
 
 Trains a robot-use reasoning policy with multi-turn reinforcement learning from execution outcomes. A compact hierarchical memory harness supports the rollouts, while successful teacher trajectories initialize the policy.
 
-[Paper](https://arxiv.org/abs/2611.32016)
+[Paper](https://arxiv.org/abs/2611.32016) · [Code](https://github.com/aim-uofa/RoboHarness-RL)
 
-[Project](https://aim-uofa.github.io/RoboHarness-RL/)
+[Models](https://huggingface.co/RoboHarness-RL) · [Project](https://aim-uofa.github.io/RoboHarness-RL/)
 
 ### PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents
 
@@ -244,7 +244,7 @@ Evolves robot harnesses using execution feedback organized into physical task-de
 
 Retains map-grounded spatial memory built during exploration and reuses it across navigation sessions. Agent-guided relocalization lets the robot recover its position in the saved map and pursue later object goals.
 
-[Paper](https://arxiv.org/abs/2611.29912)
+[Paper](https://arxiv.org/abs/2611.29912) · [Code](https://github.com/zju3dv/SuperNav/tree/main/SuperNav_v1_5)
 
 [Project](https://zju3dv.github.io/SuperNav-1.5/)
 
@@ -410,7 +410,7 @@ Makes a frozen VLA geometrically steerable and exposes predicted motion for agen
 
 *Jiaming Tang et al., PEAR technical report, Figure 1. [Figure source](https://arxiv.org/html/2611.18562v1#S0.F1).*
 
-Uses simulated robot-task success to update a reasoning model through reinforcement learning, retaining improved control in its weights. The code release adds MTP speculative decoding for training rollouts alongside the DFlash2 deployment draft checkpoint.
+Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. The release adds PEAR-Fast checkpoints, a length-penalty training recipe and RTX PRO 6000 deployment support.
 
 [Paper](https://arxiv.org/abs/2611.18562) · [Code](https://github.com/mit-han-lab/pear)
 
@@ -786,7 +786,7 @@ Technical report date; the project was announced on 2026-10-17.
 
 *Manifold AI Team, R²SI technical report, Figure 1. [Figure source](https://r2si.worldscape.io/report.pdf#page=2).*
 
-Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (Separate; w/o Open) #1 · Score 45.93 · Success 37.31% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (Separate; w/o Open) #1 · Score 45.93 · Success 37.31% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://r2si.worldscape.io/report.pdf)
 
@@ -828,7 +828,7 @@ Evaluates how robot agents improve across repeated attempts, measuring learning 
 
 *Hongcheng Gao, Jianshu Zeng et al., HexaShell v3, Figure 2. CC BY 4.0. [Figure source](https://arxiv.org/html/2610.23479v3#S2.F2).*
 
-Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell-Preview; Separate; w/o Open) Unranked* · Score 51.98 · Success 44.75% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell; Separate; w/o Open) Unranked* · Score 89.80 · Success 87.52% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.23479) · [Code](https://github.com/HexaFuture/HexaShell)
 
@@ -882,7 +882,7 @@ Keeps revisable user and scene memory for personalized robot assistance. Reflect
 
 *SenseNova et al., embodied-intelligence report, Figure 2. [Figure source](https://arxiv.org/html/2610.22471v2#S2.F2).*
 
-Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.22471) · [Code](https://github.com/OpenSenseNova/SenseNova-RoboRSI)
 
@@ -896,7 +896,7 @@ Studies how training-set experience becomes frozen knowledge packages for robot 
 
 *Wenyi Li et al., EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence. Core method figure from the official paper/project. [Figure source](https://lab.einsia.ai/embodiedevo/).*
 
-Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.18867) · [Code](https://github.com/Einsia/EmbodiedEvo)
 
@@ -1014,7 +1014,7 @@ Reconstructs tasks in simulation, improves a shared skill library through practi
 
 *Ruiyang Si, Jianxin Bi et al., PyRUA-Lean, Figure 2. [Figure source](https://arxiv.org/html/2610.01939v1/method_red.svg).*
 
-Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-11-30).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.01939) · [Code](https://github.com/DAGroup-PKU/PyRUA-Lean)
 

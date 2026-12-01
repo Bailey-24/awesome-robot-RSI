@@ -1,7 +1,7 @@
 {
   "title": "Awesome Robot RSI",
   "description": "Recent papers on robot recursive self-improvement.",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "cutoff": "2026-07-01",
   "repository": "https://github.com/Bailey-24/awesome-robot-RSI",
   "papers": [
@@ -383,10 +383,12 @@
       "summary": "Trains a robot-use reasoning policy with multi-turn reinforcement learning from execution outcomes. A compact hierarchical memory harness supports the rollouts, while successful teacher trajectories initialize the policy.",
       "loop": "Teacher-success SFT → sample multi-turn robot rollouts → task-outcome rewards and group-relative updates → retain updated model weights → collect further rollouts.",
       "setting": "Qwen3.5-9B on RoboTwin and LIBERO-Pro manipulation.",
-      "evidence": "Persistent policy-weight updates are explicit. LiteHarness memory supports RL rollouts; the paper does not establish autonomous policy updating on a deployed physical robot. No corresponding released code or checkpoint verified.",
+      "evidence": "Persistent policy-weight updates from execution outcomes are explicit. LiteHarness memory supports RL rollouts; the paper does not establish autonomous policy updating on a deployed physical robot. The official November 29 release now provides actual LiteHarness, replay-based multi-turn GRPO/evaluation source and two benchmark-labelled weight repositories. External simulator SDKs, perception models and CuRobo are separate dependencies. No training run, model inference or robot benchmark was independently reproduced.",
       "links": {
         "paper": "https://arxiv.org/abs/2611.32016",
-        "project": "https://aim-uofa.github.io/RoboHarness-RL/"
+        "project": "https://aim-uofa.github.io/RoboHarness-RL/",
+        "code": "https://github.com/aim-uofa/RoboHarness-RL",
+        "models": "https://huggingface.co/RoboHarness-RL"
       },
       "figure": {
         "path": "assets/papers/roboharness-rl.png",
@@ -400,10 +402,85 @@
       "sources": [
         "https://arxiv.org/abs/2611.32016",
         "https://arxiv.org/html/2611.32016v1",
-        "https://aim-uofa.github.io/RoboHarness-RL/"
+        "https://aim-uofa.github.io/RoboHarness-RL/",
+        "https://github.com/aim-uofa/RoboHarness-RL/tree/ad7e1ddad944be8c638bd0715b7edb4e919bde3e",
+        "https://huggingface.co/RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-RoboTwin",
+        "https://huggingface.co/RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-LIBERO-Pro"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 39321e6c8f7bbf71cbc295c511bb345775f675ae; independently checked against the canonical paper and author resources.",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-12-01",
+      "related_releases": [
+        {
+          "date": "2026-11-29",
+          "name": "Official LiteHarness runtime, GRPO pipeline and model checkpoints",
+          "source": "https://github.com/aim-uofa/RoboHarness-RL/blob/ad7e1ddad944be8c638bd0715b7edb4e919bde3e/README.md",
+          "code": "https://github.com/aim-uofa/RoboHarness-RL/tree/ad7e1ddad944be8c638bd0715b7edb4e919bde3e",
+          "models": "https://huggingface.co/RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-RoboTwin",
+          "checkpoints": [
+            {
+              "id": "RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-RoboTwin",
+              "url": "https://huggingface.co/RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-RoboTwin",
+              "revision": "5ff57b232c0eee88004f0cba5d25d978d2c0e8c4",
+              "created_at": "2026-11-29T17:15:30.000Z",
+              "files": [
+                {
+                  "path": "model-00001-of-00004.safetensors",
+                  "bytes": 4942706120,
+                  "sha256": "7b64a23ce22f3242926fce612797c5fb24f53d2aed87d9f342b03a1b34956d69"
+                },
+                {
+                  "path": "model-00002-of-00004.safetensors",
+                  "bytes": 4987757928,
+                  "sha256": "c236e943eb42cbe50461d08545405e57ee2d96d4cbba69375ccf09422fd6e5db"
+                },
+                {
+                  "path": "model-00003-of-00004.safetensors",
+                  "bytes": 4954810240,
+                  "sha256": "94196a2e7d915d738621343762071fe445a85e7bb4233a4ad0de41341a618a31"
+                },
+                {
+                  "path": "model-00004-of-00004.safetensors",
+                  "bytes": 3934446832,
+                  "sha256": "291af8d2909b15fa008a152dfc1051aba2cceb4a22683938995b4a85e2181a1c"
+                }
+              ],
+              "verification": "Actual safetensors artifacts, file sizes and LFS hashes verified through HF metadata; large weights were not downloaded or inference-tested."
+            },
+            {
+              "id": "RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-LIBERO-Pro",
+              "url": "https://huggingface.co/RoboHarness-RL/RoboHarness-RL-Qwen3.5-9B-LIBERO-Pro",
+              "revision": "0f9de5487e6781529018a898fd78b353cd824100",
+              "created_at": "2026-11-29T17:30:37.000Z",
+              "files": [
+                {
+                  "path": "model-00001-of-00004.safetensors",
+                  "bytes": 4942706120,
+                  "sha256": "ea5d262b5ff5f46de49f88514b2f6510e82a6b14c3f3e3ee30bb8159e48d63d6"
+                },
+                {
+                  "path": "model-00002-of-00004.safetensors",
+                  "bytes": 4987757928,
+                  "sha256": "ded84399798996352818364f93ef1b3eebeaf536fd8a529ac69694917c0190fb"
+                },
+                {
+                  "path": "model-00003-of-00004.safetensors",
+                  "bytes": 4954810240,
+                  "sha256": "d6ab24a79d6495f2ba048057a733616ce1f180a4b03d8333bc3752ca31cd8bc0"
+                },
+                {
+                  "path": "model-00004-of-00004.safetensors",
+                  "bytes": 3934446832,
+                  "sha256": "2590ba5d1647cd08b3886eaefa6193414455607dffa67caced8a8fef79ced227"
+                }
+              ],
+              "verification": "Actual safetensors artifacts, file sizes and LFS hashes verified through HF metadata; large weights were not downloaded or inference-tested."
+            }
+          ],
+          "license_note": "The code LICENSE and model-card metadata specify Apache-2.0; third-party dependencies and the original CC-BY paper figure retain their own licenses.",
+          "verification": "The official README release announcement and both HF creation timestamps are November 29. Each model repository lists four actual safetensors shards. The pinned November 30 code was inspected, including the GRPO implementation, replay reconstruction, runtime and evaluation modules.",
+          "note": "A real implementation and weight release, not a new paper date or newly measured benchmark improvement. Simulator/perception dependencies must be installed separately; large weights and full training/evaluation were not run."
+        }
+      ]
     },
     {
       "id": "pyrua-dex",
@@ -811,10 +888,11 @@
       "summary": "Retains map-grounded spatial memory built during exploration and reuses it across navigation sessions. Agent-guided relocalization lets the robot recover its position in the saved map and pursue later object goals.",
       "loop": "Explore and observe → selectively create map-grounded memory nodes → retain annotated occupancy map across sessions → relocalize from new observations → reuse and extend memory.",
       "setting": "Multi-object and multi-session HM3D-OVON navigation with changed spawn locations, plus a physical quadruped demonstration.",
-      "evidence": "Persistent scene memory, rather than model-weight or harness-code evolution, is the improvement mechanism. The project links the older SuperNav repository; a paper-specific 1.5 memory implementation was not verified, so no Code link is displayed.",
+      "evidence": "Persistent scene memory, rather than model-weight or harness-code evolution, is the improvement mechanism. The official versioned SuperNav_v1_5 source now includes the spatial-memory runtime, Cartographer integration and paired-session execution; SuperNav_v1 remains a distinct earlier method. The Go2 source/documentation is described in the README, but its release checklist is still unchecked, so a complete tested hardware release is not inferred.",
       "links": {
         "paper": "https://arxiv.org/abs/2611.29912",
-        "project": "https://zju3dv.github.io/SuperNav-1.5/"
+        "project": "https://zju3dv.github.io/SuperNav-1.5/",
+        "code": "https://github.com/zju3dv/SuperNav/tree/main/SuperNav_v1_5"
       },
       "figure": {
         "path": "assets/papers/supernav-15.png",
@@ -828,11 +906,25 @@
       "sources": [
         "https://arxiv.org/abs/2611.29912",
         "https://arxiv.org/html/2611.29912v2",
-        "https://zju3dv.github.io/SuperNav-1.5/"
+        "https://zju3dv.github.io/SuperNav-1.5/",
+        "https://github.com/zju3dv/SuperNav/blob/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5/README.md",
+        "https://github.com/zju3dv/SuperNav/blob/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5/LICENSE"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 39321e6c8f7bbf71cbc295c511bb345775f675ae; independently checked against the canonical paper and author resources.",
-      "checked_at": "2026-11-27",
-      "updated": "2026-11-24"
+      "checked_at": "2026-12-01",
+      "updated": "2026-11-24",
+      "related_releases": [
+        {
+          "date": "2026-11-30",
+          "name": "Versioned SuperNav-1.5 spatial-memory implementation",
+          "source": "https://github.com/zju3dv/SuperNav/blob/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5/README.md",
+          "code": "https://github.com/zju3dv/SuperNav/tree/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5",
+          "documentation": "https://github.com/zju3dv/SuperNav/blob/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5/docs/release/en/spatial-memory.md",
+          "license": "https://github.com/zju3dv/SuperNav/blob/2a9c4fb8128d74e7c930e34aef8c38581a9e0367/SuperNav_v1_5/LICENSE",
+          "license_note": "Project Registration License (PRL) v1.0: academic research, education, evaluation and personal use do not require registration; organizational project use requires registration. This is separate from the paper figure CC-BY-SA license.",
+          "note": "The date identifies the observed versioned-code integration, not inherited October news dates. Actual 1.5 source, native integration and runtime configuration were verified. Paired-session evaluation starts retrieval from an immutable saved memory/SLAM snapshot. The original v1 directory is distinct. No native build, simulator execution or real-robot deployment was independently reproduced."
+        }
+      ]
     },
     {
       "id": "robo-mopd",
@@ -1350,7 +1442,7 @@
         "Song Han"
       ],
       "category": "Policy & skill learning",
-      "summary": "Uses simulated robot-task success to update a reasoning model through reinforcement learning, retaining improved control in its weights. The code release adds MTP speculative decoding for training rollouts alongside the DFlash2 deployment draft checkpoint.",
+      "summary": "Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. The release adds PEAR-Fast checkpoints, a length-penalty training recipe and RTX PRO 6000 deployment support.",
       "loop": "Sample multi-round robot rollouts → assign terminal binary success rewards → compute group-relative advantages and asynchronous policy-gradient updates → retain updated model weights → collect new rollouts; add harder tasks as transferred success supplies a learning signal.",
       "setting": "Qwen3.8-27B trained in LIBERO and on two RoboDojo tasks; zero-shot evaluations include LIBERO perturbations, RoboLab-120 and a physical dual-arm YAM.",
       "evidence": "Section 3.2 explicitly updates model parameters from simulated execution rewards using GRPO-style advantages and score-centering correction. This is persistent policy improvement during training, not a claim of autonomous weight updates on the deployed robot. Author-reported LIBERO success rises from 1.6% to 74.4%; the final model succeeds in 18/30 physical YAM trials (12/20 pickup, 6/10 alignment) versus 0/30 for the base model. The real-world sample is small. Paper RoboDojo results cover only general pickup and align blocks (71.2% and 78.8% success after training); these are not an official full-track leaderboard rank, Score or success rate. Simulator and model logos in Figure 1 illustrate the infrastructure; the reported training uses LIBERO and RoboDojo, not every pictured environment/model.",
@@ -1382,10 +1474,15 @@
         "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-DFlash2",
         "https://github.com/mit-han-lab/pear/commit/fd583e97d352b615bee7b083d7f2f441e60d0156",
         "https://github.com/mit-han-lab/pear/blob/2a81b2eec95e6e6f19c3fc0a80a38aebb40a30e2/examples/models/qwen3_8_27b_pear/train/README.md",
-        "https://arxiv.org/html/2611.18562v2"
+        "https://arxiv.org/html/2611.18562v2",
+        "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast",
+        "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast-NVFP4",
+        "https://github.com/mit-han-lab/pear/commit/3ccb4fb0e94007cff1ecb14ee0ca226456e1f075",
+        "https://github.com/mit-han-lab/pear/commit/c17176df31f59b59044470c9e566ce417432a7d5",
+        "https://github.com/mit-han-lab/pear/commit/b8dbee647068c3e5bfec389e7236d0b29174e6ef"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 8d83da39f75dc6c7669fade870f345e17e69b422; verified against original report and actual code/weights.",
-      "checked_at": "2026-11-17",
+      "checked_at": "2026-12-01",
       "resource_releases": {
         "code_commit": "f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087",
         "code_date": "2026-11-13",
@@ -1428,6 +1525,71 @@
           "name": "PEAR arXiv v2 training-infrastructure clarification",
           "source": "https://arxiv.org/html/2611.18562v2",
           "note": "Appendix A.2 reports approximately 11,000 rollout tokens/s on either eight H100s or four GB300s, using a frozen MTP drafter with three draft tokens and average acceptance length 2.4. It explicitly says the released robot model was trained before MTP support, using about 50,000 H100-equivalent GPU-hours; 30,000 hours with current PEAR is an author estimate, not an observed retraining run. No new robot benchmark evaluation is added. These throughput and compute claims are author-reported and have not been independently reproduced."
+        },
+        {
+          "date": "2026-12-01",
+          "name": "PEAR-Fast weights, length-penalty RL and RTX PRO 6000 serving",
+          "source": "https://github.com/mit-han-lab/pear/commit/3ccb4fb0e94007cff1ecb14ee0ca226456e1f075",
+          "code": "https://github.com/mit-han-lab/pear/tree/b8dbee647068c3e5bfec389e7236d0b29174e6ef",
+          "models": "https://huggingface.co/collections/mit-han-lab/pear",
+          "checkpoints": [
+            {
+              "id": "mit-han-lab/Qwen3.8-27B-PEAR-Fast",
+              "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast",
+              "revision": "5fef32e1a7011f473ee3fc3fce0f427c09e87f26",
+              "created_at": "2026-12-01T02:26:07.000Z",
+              "files": [
+                {
+                  "path": "model-00001-of-00002.safetensors",
+                  "bytes": 49960280520,
+                  "sha256": "fb9b05dd8d06f8a66c9639709ae95b5b56ea30e3111a7184eb92ab8c3f2c7e90"
+                },
+                {
+                  "path": "model-00002-of-00002.safetensors",
+                  "bytes": 5674790808,
+                  "sha256": "5ecdd647078fdc69c5c490e44f06c0930c278c9945a1224439a699c4aeddf241"
+                }
+              ],
+              "verification": "Actual safetensors artifacts, file sizes and LFS hashes verified through HF metadata; large weights were not downloaded or inference-tested.",
+              "tensor_bytes": 55634921920,
+              "tensor_names": 1184,
+              "license": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast/blob/5fef32e1a7011f473ee3fc3fce0f427c09e87f26/LICENSE"
+            },
+            {
+              "id": "mit-han-lab/Qwen3.8-27B-PEAR-Fast-NVFP4",
+              "url": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast-NVFP4",
+              "revision": "689808f069331e366b775fece3f3a2b10d34ed36",
+              "created_at": "2026-12-01T02:32:51.000Z",
+              "files": [
+                {
+                  "path": "model-00001-of-00003.safetensors",
+                  "bytes": 9965652544,
+                  "sha256": "08d6fae8b7160b250b33bd4eb32a4676e1817ce855c2f9fab90585c3dc37f36f"
+                },
+                {
+                  "path": "model-00002-of-00003.safetensors",
+                  "bytes": 9985757064,
+                  "sha256": "fabd6118685a898ecc533c9a2ed32915f07865a3c5a0246311fa14bda68b3992"
+                },
+                {
+                  "path": "model-00003-of-00003.safetensors",
+                  "bytes": 1120887264,
+                  "sha256": "52b57bd0e6f40bd384f9658500f11e8e22985196d7db6914889a5e2e5239dee1"
+                }
+              ],
+              "verification": "Actual safetensors artifacts, file sizes and LFS hashes verified through HF metadata; large weights were not downloaded or inference-tested.",
+              "tensor_bytes": 21072029288,
+              "tensor_names": 2179,
+              "license": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast-NVFP4/blob/689808f069331e366b775fece3f3a2b10d34ed36/LICENSE"
+            }
+          ],
+          "training_recipe": "https://github.com/mit-han-lab/pear/blob/b8dbee647068c3e5bfec389e7236d0b29174e6ef/examples/models/qwen3_8_27b_pear/train/run_length_penalty.sh",
+          "documentation": "https://github.com/mit-han-lab/pear/blob/b8dbee647068c3e5bfec389e7236d0b29174e6ef/examples/models/qwen3_8_27b_pear/train/README.md#length-penalty",
+          "deployment": "https://github.com/mit-han-lab/pear/blob/b8dbee647068c3e5bfec389e7236d0b29174e6ef/examples/models/qwen3_8_27b_pear/deploy/README.md",
+          "loop": "Continue stage-3 robot-use RL; shape each success reward by max(1, L/L_min)^(-c), favoring shorter successful responses. Mixed outcome groups use GRPO normalization; all-success groups differing only in length are centered rather than normalized.",
+          "date_note": "The GitHub integration and HF repository creation timestamps are December 1. The README news uses a coarse 2026/11 tag; that tag is not treated as a precise release date or a new paper date.",
+          "note": "Both Fast and Fast-NVFP4 contain actual checkpoints and Apache-2.0 LICENSE files. Their indexes declare 55,634,921,920 and 21,072,029,288 tensor bytes, respectively; shard file sizes additionally include headers. The model collection lists both. No README model cards were present, so the author code documentation supplies usage information. The author reports roughly 60% shorter chains of thought without an accuracy loss, but no independently reproduced or new official RoboDojo result is established here.",
+          "throughput_note": "The latest author README reports Fast-NVFP4 decoding at 1,190 tokens/s on one GB300 and 402 tokens/s on one RTX 5090 using DFlash2 and megakernels. These are decode-only measurements, not complete inference-turn frequencies or robot control Hz. The December 1 documentation correction explicitly removes previously inferred Hz claims. RTX PRO 6000 support is verified in the server recipe with bf16 or FP8 KV-cache options; hardware throughput and robot execution were not reproduced."
         }
       ],
       "updated": "2026-11-20",
@@ -1934,9 +2096,9 @@
       "date": "2026-11-06",
       "date_source": "https://arxiv.org/abs/2611.09892",
       "authors": [
-        "Chen Chen",
         "Omid Bagherieh",
         "Naveen Nikamanth Appiah Balaji",
+        "Chen Chen",
         "Jesse T. Gonzalez",
         "Negin Heravi",
         "Fahad Islam",
@@ -1967,10 +2129,11 @@
         "https://arxiv.org/html/2611.09892v1",
         "https://github.com/apple-aiml-research/ml-amp",
         "https://apple-aiml-research.github.io/ml-amp/",
-        "https://arxiv.org/html/2611.09892v2"
+        "https://arxiv.org/html/2611.09892v2",
+        "https://github.com/apple-aiml-research/ml-amp/blob/d887c5f2accb258a633cd6d3db308adc677a7a27/CITATION.cff"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 96d35e0f3d77405da0aaf1300de6077d24bb08ae; checked against original paper and author resources.",
-      "checked_at": "2026-11-19",
+      "checked_at": "2026-12-01",
       "previous_versions": [
         {
           "version": "v1",
@@ -1987,7 +2150,45 @@
           }
         }
       ],
-      "updated": "2026-11-18"
+      "updated": "2026-11-18",
+      "related_releases": [
+        {
+          "date": "2026-12-01",
+          "name": "Author citation-order correction",
+          "source": "https://github.com/apple-aiml-research/ml-amp/commit/d887c5f2accb258a633cd6d3db308adc677a7a27",
+          "previous_authors": [
+            "Chen Chen",
+            "Omid Bagherieh",
+            "Naveen Nikamanth Appiah Balaji",
+            "Jesse T. Gonzalez",
+            "Negin Heravi",
+            "Fahad Islam",
+            "Xueting Li",
+            "Jean-Baptiste Regli",
+            "Kejia Ren",
+            "Petr Švec",
+            "David J. Yoon",
+            "Matthias Müller",
+            "Vladlen Koltun"
+          ],
+          "authors": [
+            "Omid Bagherieh",
+            "Naveen Nikamanth Appiah Balaji",
+            "Chen Chen",
+            "Jesse T. Gonzalez",
+            "Negin Heravi",
+            "Fahad Islam",
+            "Xueting Li",
+            "Jean-Baptiste Regli",
+            "Kejia Ren",
+            "Petr Švec",
+            "David J. Yoon",
+            "Matthias Müller",
+            "Vladlen Koltun"
+          ],
+          "note": "The author repository changes its citation order and states equal contribution in alphabetical order; current canonical arXiv author metadata agrees. No authors are added or removed. Original paper dates, method figures and version-specific figure credits are retained; no new model or evaluation is implied."
+        }
+      ]
     },
     {
       "id": "a2-meas",
@@ -2907,7 +3108,7 @@
       ],
       "summary": "Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms.",
       "loop": "Run robot episodes → analyze recorded code, outputs and images → draft evidence-backed Markdown task skills → human review and format checks → retain skills for later evaluation. The earlier Preview used an optimizer to repair task-specific code tools.",
-      "evidence": "arXiv v3, Sections 2.4 and E.6, describes 205 retained task skills drafted from earlier run records and reviewed by people. The new shared harness is distinct from HexaShell-TaskTools (the Preview on branch v1.0). Table 6 reports author-run RoboDojo success 85.00% and Score 88.81 with skills, versus 69.92% / 75.73 without skills, under protocols different from the official Preview leaderboard row (46.85% success / 53.18 Score). Physical tests succeed in 76 of 90 episodes. This is human-reviewed skill acquisition, not fully autonomous recursive harness evolution.",
+      "evidence": "arXiv v3, Sections 2.4 and E.6, describes 205 retained task skills drafted from earlier run records and reviewed by people. The new shared harness is distinct from HexaShell-TaskTools (the Preview on branch v1.0). Table 6 reports author-run RoboDojo success 85.00% and Score 88.81 with skills, versus 69.92% / 75.73 without skills, under protocols different from the official Preview leaderboard row (46.85% success / 53.18 Score). Physical tests succeed in 76 of 90 episodes. This is human-reviewed skill acquisition, not fully autonomous recursive harness evolution. Current official w/o-Open values distinguish the new starred HexaShell system (Score 89.80, success 87.52%) from Preview (Score 51.98, success 44.75%); these are not the paper experiments or the author-run 89.0/86.2% evaluation.",
       "links": {
         "paper": "https://arxiv.org/abs/2610.23479",
         "code": "https://github.com/HexaFuture/HexaShell",
@@ -2935,13 +3136,14 @@
         "https://github.com/HexaFuture/HexaShell/commit/914d482e1d9fcf9a6b55c5e3b9334eafb534658f",
         "https://github.com/HexaFuture/HexaShell/blob/914d482e1d9fcf9a6b55c5e3b9334eafb534658f/skills/README.md",
         "https://github.com/HexaFuture/HexaShell/commit/0a2099b227019e15fe2f86cce88aeb0d0d31abe0",
-        "https://github.com/HexaFuture/HexaShell/commit/97214a0d4a892c058ce1e9265a645ff87d58aeee"
+        "https://github.com/HexaFuture/HexaShell/commit/97214a0d4a892c058ce1e9265a645ff87d58aeee",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim#agent"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent README, matching HexaShell row; primary sources checked.",
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-12-01",
       "setting": "RoboDojo, RoboCasa365, LIBERO-PRO and RoboTwin 2.0 simulation; nine tasks on physical dual-arm PiPER-X robots.",
       "foundational": false,
-      "leaderboard_label": "HexaShell-Preview",
+      "leaderboard_label": "HexaShell",
       "related_releases": [
         {
           "date": "2026-11-03",
@@ -2967,6 +3169,17 @@
           "source": "https://github.com/HexaFuture/HexaShell/commit/0a2099b227019e15fe2f86cce88aeb0d0d31abe0",
           "previous_change": "https://github.com/HexaFuture/HexaShell/commit/97214a0d4a892c058ce1e9265a645ff87d58aeee",
           "note": "Released skill instructions replace memorized object dimensions and scene coordinates with measurements from the current episode, including door levers, pedals and bin rims. The author explicitly marks new instructions untested; these edits are not evidence of a new validated success rate, autonomous skill evolution or a changed official Preview leaderboard result. Existing adapters and resource links are retained."
+        },
+        {
+          "date": "2026-11-30",
+          "name": "Distinct official HexaShell starred leaderboard entry",
+          "source": "https://robodojo-benchmark.com/leaderboard?bench=sim#agent",
+          "system": "HexaShell",
+          "score": 89.8,
+          "success_rate": 87.52,
+          "separate_rank": null,
+          "mixed_rank": 1,
+          "note": "Official system/team and published-runtime provenance verified. The official audit flags evaluation-tuned thresholds and prompt content, so the starred result is not a fully compliant Agent Track rank. It is distinct from both Preview and the paper/author experiments. The human-reviewed skill-improvement mechanism already documented in the paper, rather than the high score, supports this paper’s inclusion."
         }
       ],
       "updated": "2026-11-03"
@@ -4378,14 +4591,61 @@
   ],
   "leaderboard": {
     "source": "https://robodojo-benchmark.com/leaderboard?bench=sim#agent",
-    "checked_at": "2026-11-30",
-    "updated_at": "2026-11-18T00:00:00.000Z",
-    "latest_news_date": "2026-11-29",
+    "checked_at": "2026-12-01",
+    "updated_at": "2026-11-30T00:00:00.000Z",
+    "latest_news_date": "2026-11-30",
     "freshness_note": "updated_at is the timestamp declared in the official JavaScript bundle; checked_at is the date these rankings were verified.",
     "metric": "Average Score excluding Open in Separate mode; starred entries have no compliant Agent rank; Success Rate (%) is separate",
     "protocol": "RoboDojo-Agent (Separate) ranks compliant Agent entries and leaves starred submissions unranked. RoboDojo-Agent* (Mixed) includes starred submissions in the sorted ranks; the official November 28 announcement states that starred results are not fully compliant Agent Track results. Both use the mean of Generalization, Precision, Long-Horizon and Memory, excluding Open; Generalization averages standard and randomized layouts. Sort unrounded Score, then Success Rate, then model name. Public inline notes explicitly use Separate mode; paper experiments remain distinct.",
     "protocol_url": "https://robodojo-benchmark.com/leaderboard/protocol",
     "rows": [
+      {
+        "name": "HexaShell",
+        "team": "HexaFuture",
+        "type": "Agent",
+        "score": 89.8,
+        "success_rate": 87.52,
+        "rank": null,
+        "ranking_status": "unranked",
+        "dimensions": {
+          "generalization": [
+            83.72,
+            80
+          ],
+          "generalizationStd": [
+            84.22,
+            80.67
+          ],
+          "generalizationRand": [
+            83.23,
+            79.33
+          ],
+          "precision": [
+            86.44,
+            84
+          ],
+          "longHorizon": [
+            89.71,
+            86.75
+          ],
+          "memory": [
+            99.33,
+            99.33
+          ],
+          "average": [
+            89.8,
+            87.52
+          ]
+        },
+        "mixed_rank": 1,
+        "links": {
+          "paper": "https://arxiv.org/abs/2610.23479",
+          "code": "https://github.com/HexaFuture/HexaShell",
+          "project": "https://hexafuture.ai/blog/hexashell/"
+        },
+        "note": "Exact system name and HexaFuture team match the author runtime/paper; the official deviation audit cites its published runtime paths. This is a new starred HexaShell entry, distinct from HexaShell-Preview and author self-evaluations. It has no compliant Separate rank; Mixed rank 1 is separate from compliant ranking.",
+        "ranking_note": "Official starred entry; excluded from compliant Agent ranking in Separate mode."
+      },
       {
         "name": "SOLVE",
         "team": "NVIDIA",
@@ -4426,7 +4686,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 2
+        "mixed_rank": 3
       },
       {
         "rank": null,
@@ -4469,7 +4729,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 3
+        "mixed_rank": 4
       },
       {
         "name": "Agent-as-Policy",
@@ -4512,7 +4772,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 4
+        "mixed_rank": 5
       },
       {
         "rank": null,
@@ -4555,7 +4815,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 5
+        "mixed_rank": 6
       },
       {
         "name": "SenseNova-RoboRSI",
@@ -4574,7 +4834,7 @@
         "note": "The exact system name and author repository/report establish the correspondence. Official w/o-Open values differ from historical all-five-category report values; the 27B preview is a separate model release, not identified as the leaderboard entry.",
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 6
+        "mixed_rank": 7
       },
       {
         "rank": null,
@@ -4621,7 +4881,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 7
+        "mixed_rank": 8
       },
       {
         "rank": null,
@@ -4668,7 +4928,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 8
+        "mixed_rank": 9
       },
       {
         "name": "JoyAI-VL",
@@ -4681,7 +4941,7 @@
         "note": "Leaderboard-only entry. No persistent self-improvement mechanism or canonical primary paper verified from the official board; not automatically added to the paper collection.",
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 9
+        "mixed_rank": 10
       },
       {
         "rank": 1,
@@ -4727,7 +4987,7 @@
           ]
         },
         "ranking_status": "ranked",
-        "mixed_rank": 10
+        "mixed_rank": 11
       },
       {
         "rank": null,
@@ -4774,7 +5034,7 @@
         },
         "ranking_status": "unranked",
         "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
-        "mixed_rank": 11
+        "mixed_rank": 12
       }
     ],
     "additional_baseline": {
@@ -4822,14 +5082,15 @@
       "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules."
     },
     "evidence": {
-      "bundle_url": "https://robodojo-benchmark.com/assets/index-D1o4ttdg.js",
-      "bundle_sha256": "7fbb039c5f06ec8fd5d6571fb8190d900fdd7e12dc9a0d2e2402c1791db2f32c",
-      "extraction": "Verified current deviation-map keys, Agent type map, wc Separate rank function, score ordering and rounding. Independently recomputed all 15 Agent entries without Open. Eleven are starred, with null Separate rank; Mixed ranks include all 15. Current public figures use Separate mode.",
+      "bundle_url": "https://robodojo-benchmark.com/assets/index-81vxfInB.js",
+      "bundle_sha256": "8bf2f1292a910c47ca5ce184d7cda2680e3b66a79caf4954eecbac8ae88a6b35",
+      "extraction": "Verified 16 Agent systems and 12 deviation-map entries. Independently recomputed the mean without Open, retaining separate Score and Success Rate. New HexaShell is starred: Separate rank is null, Mixed rank is 1. Existing compliant Separate ranks and all prior numeric values are unchanged.",
       "rules_url": "https://robodojo-benchmark.com/leaderboard/agent-rule",
       "description_url": "https://robodojo-benchmark.com/leaderboard/detail-description",
-      "declared_timestamp_note": "The current bundle declares November 18; latest news includes November 29. checked_at records independent verification on November 30. Numeric metrics and compliant Separate ranks are unchanged.",
+      "declared_timestamp_note": "The current official bundle declares November 30, matching its latest news date. checked_at records independent verification on December 1; paper experiment dates remain separate.",
       "verification_2026_11_27": "2026-11-27: current bundle index-GzJO5R6C.js verified. Existing included systems retain identical official ranks/statuses and scores. New Mibot-RUA is starred/unranked; no canonical primary paper or author project was linked by the board, so it is not automatically added. No score or rank is inferred from its news snippet. SOLVE is now matched to its canonical paper and author project; its paper all-five-category result is separate from the official w/o-Open row.",
-      "verification_2026_11_30": "The official November 28 news/protocol introduces explicit Separate and Mixed mode names. Added explicit Separate scope to public inline notes and retained the previous numeric scores and success rates. The November 29 WorldScape Policy 2.5-Preview entry is a WAM, not an Agent or a newly verified RSI paper; it is not automatically included."
+      "verification_2026_11_30": "The official November 28 news/protocol introduces explicit Separate and Mixed mode names. Added explicit Separate scope to public inline notes and retained the previous numeric scores and success rates. The November 29 WorldScape Policy 2.5-Preview entry is a WAM, not an Agent or a newly verified RSI paper; it is not automatically included.",
+      "verification_2026_12_01": "The official November 30 news adds HexaShell* with w/o-Open Score 89.80 and success 87.52%. The Preview entry remains separate at Score 51.98 / success 44.75%. Era0 is a VLA entry and is not automatically added as an RSI paper. Public notes use Separate mode and identify the selected HexaShell system explicitly."
     },
     "display_scope": "Separate; w/o Open",
     "history": [
@@ -6141,6 +6402,403 @@
           }
         ],
         "note": "Snapshot before the official November 28 Separate/Mixed mode announcement was incorporated. Numeric metrics and compliant Separate ranks are unchanged in the November 30 verification; SenseNova type is corrected from the current official type map."
+      },
+      {
+        "checked_at": "2026-11-30",
+        "display_scope": "Separate; w/o Open",
+        "rows": [
+          {
+            "name": "SOLVE",
+            "team": "NVIDIA",
+            "type": "Agent",
+            "links": {
+              "paper": "https://arxiv.org/abs/2611.34750",
+              "project": "https://serenos.github.io/solve-website/"
+            },
+            "note": "The canonical SOLVE paper and NVIDIA author project establish the exact system correspondence and retained offline reflection notes. Paper all-five-category success 74.5% is separate from current official w/o-Open Score 79.50 and success 74.96%; the official entry remains starred and unranked.",
+            "rank": null,
+            "score": 79.5,
+            "success_rate": 74.96,
+            "dimensions": {
+              "generalizationStd": [
+                66.55,
+                61.67
+              ],
+              "generalizationRand": [
+                67.29,
+                64.36
+              ],
+              "precision": [
+                83.59,
+                81.5
+              ],
+              "longHorizon": [
+                72.65,
+                61
+              ],
+              "memory": [
+                94.83,
+                94.33
+              ],
+              "average": [
+                79.4975,
+                74.96125
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 2
+          },
+          {
+            "rank": null,
+            "name": "Q0-Preview",
+            "team": "Qoo Tech",
+            "score": 73.2,
+            "success_rate": 67.34,
+            "type": "Agent",
+            "links": {},
+            "note": "New official leaderboard entry. No primary paper or persistent self-improvement mechanism verified; not added to the paper collection.",
+            "dimensions": {
+              "generalizationStd": [
+                64.75,
+                58.67
+              ],
+              "generalizationRand": [
+                63.25,
+                58.67
+              ],
+              "precision": [
+                65.3,
+                58.5
+              ],
+              "longHorizon": [
+                69.8,
+                58.5
+              ],
+              "memory": [
+                93.68,
+                93.67
+              ],
+              "open": [
+                78.2,
+                75
+              ],
+              "average": [
+                74.2,
+                68.87
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 3
+          },
+          {
+            "name": "Agent-as-Policy",
+            "team": "Realworld Labs",
+            "type": "Agent",
+            "links": {},
+            "note": "New official leaderboard entry; no verified primary paper or persistent self-improvement mechanism is linked by the board. Not automatically added to the paper collection.",
+            "rank": null,
+            "score": 63.46,
+            "success_rate": 54.42,
+            "dimensions": {
+              "generalizationStd": [
+                61.6,
+                57.67
+              ],
+              "generalizationRand": [
+                59.65,
+                54.67
+              ],
+              "precision": [
+                51.92,
+                44.75
+              ],
+              "longHorizon": [
+                52.56,
+                31.75
+              ],
+              "memory": [
+                88.75,
+                85
+              ],
+              "open": [
+                57.94,
+                56.75
+              ],
+              "average": [
+                62.36,
+                54.88
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 4
+          },
+          {
+            "rank": null,
+            "name": "GO-3 Nano Preview",
+            "team": "AGIBOT",
+            "score": 61.95,
+            "success_rate": 56.71,
+            "type": "Agent + WAM",
+            "links": {},
+            "note": "Leaderboard-only preview in this collection; no primary paper, code, or recursive-improvement claim verified. Added by the official news log on 2026-10-27.",
+            "dimensions": {
+              "generalizationStd": [
+                45.93,
+                43
+              ],
+              "generalizationRand": [
+                26.97,
+                24.33
+              ],
+              "precision": [
+                78.65,
+                76
+              ],
+              "longHorizon": [
+                68.21,
+                53.5
+              ],
+              "memory": [
+                64.5,
+                63.67
+              ],
+              "open": [
+                61.71,
+                55.25
+              ],
+              "average": [
+                61.9,
+                56.42
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 5
+          },
+          {
+            "name": "SenseNova-RoboRSI",
+            "team": "SenseNova",
+            "rank": null,
+            "score": 57.1,
+            "success_rate": 49.17,
+            "type": "Agent + VLA",
+            "links": {
+              "paper": "https://arxiv.org/abs/2610.22471",
+              "code": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+              "data": "https://huggingface.co/datasets/sensenova/SenseNova-RoboRSI-Packages",
+              "models": "https://huggingface.co/sensenova/sensenova-roborsi-27b-preview",
+              "project": "https://www.sensenova.ai/has-gpt-6-astra-achieved-embodied-intelligence"
+            },
+            "note": "The exact system name and author repository/report establish the correspondence. Official w/o-Open values differ from historical all-five-category report values; the 27B preview is a separate model release, not identified as the leaderboard entry.",
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 6
+          },
+          {
+            "rank": null,
+            "name": "PyRUA-Lean",
+            "team": "PKU DAGroup",
+            "score": 53.94,
+            "success_rate": 48.37,
+            "type": "Agent",
+            "links": {
+              "paper": "https://arxiv.org/abs/2610.01939",
+              "code": "https://github.com/DAGroup-PKU/PyRUA-Lean",
+              "project": "https://dagroup-pku.github.io/PyRUA-Lean/"
+            },
+            "note": "Efficient code-execution framework; keep as an adjacent robot-agent baseline, not evidence of recursive self-improvement. Paper/project experiments differ from this verified leaderboard snapshot.",
+            "dimensions": {
+              "generalizationStd": [
+                50.47,
+                45.33333333333333
+              ],
+              "generalizationRand": [
+                46.07,
+                41
+              ],
+              "precision": [
+                44.77,
+                38.25
+              ],
+              "longHorizon": [
+                54.3,
+                43.75
+              ],
+              "memory": [
+                68.4,
+                68.33
+              ],
+              "open": [
+                60.56,
+                58.25
+              ],
+              "average": [
+                55.26,
+                50.35
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 7
+          },
+          {
+            "rank": null,
+            "name": "HexaShell-Preview",
+            "team": "HexaFuture",
+            "score": 51.98,
+            "success_rate": 44.75,
+            "type": "Agent",
+            "links": {
+              "paper": "https://arxiv.org/abs/2610.23479",
+              "code": "https://github.com/HexaFuture/HexaShell",
+              "project": "https://hexafuture.ai/blog/hexashell/"
+            },
+            "note": "Between episodes, an optimizer repairs reusable tools from failures; frozen tools are used for evaluation. Release is partial, not the complete server/evolution infrastructure.",
+            "dimensions": {
+              "generalizationStd": [
+                43.28,
+                38
+              ],
+              "generalizationRand": [
+                35.15,
+                31
+              ],
+              "precision": [
+                41.25,
+                32
+              ],
+              "longHorizon": [
+                42.91,
+                31.5
+              ],
+              "memory": [
+                84.53,
+                81
+              ],
+              "open": [
+                57.97,
+                55.25
+              ],
+              "average": [
+                53.18,
+                46.85
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 8
+          },
+          {
+            "name": "JoyAI-VL",
+            "team": "Joy Future Academy",
+            "rank": null,
+            "score": 48.67,
+            "success_rate": 41.21,
+            "type": "Agent",
+            "links": {},
+            "note": "Leaderboard-only entry. No persistent self-improvement mechanism or canonical primary paper verified from the official board; not automatically added to the paper collection.",
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 9
+          },
+          {
+            "rank": 1,
+            "name": "WorldScape-R²SI",
+            "team": "Manifold AI",
+            "score": 45.93,
+            "success_rate": 37.31,
+            "type": "Agent + WAM",
+            "links": {
+              "paper": "https://r2si.worldscape.io/report.pdf",
+              "project": "https://r2si.worldscape.io/",
+              "models": "https://huggingface.co/manifoldai-research/WorldScape-R2SI"
+            },
+            "note": "A Robot Agent acts through Skills; a Recursion Agent revises Skills and can train a reactive model. Historical project-page rank-one claims are separate from the current official rank.",
+            "dimensions": {
+              "generalizationStd": [
+                46.62,
+                40.33
+              ],
+              "generalizationRand": [
+                39.28,
+                31.33
+              ],
+              "precision": [
+                23.51,
+                15.5
+              ],
+              "longHorizon": [
+                51.48,
+                34.25
+              ],
+              "memory": [
+                65.78,
+                63.67
+              ],
+              "open": [
+                49.16,
+                47.5
+              ],
+              "average": [
+                46.58,
+                39.35
+              ]
+            },
+            "ranking_status": "ranked",
+            "mixed_rank": 10
+          },
+          {
+            "rank": null,
+            "name": "EmbodiedEvo",
+            "team": "Einsia.AI",
+            "score": 43.4,
+            "success_rate": 36.38,
+            "type": "Agent",
+            "links": {
+              "paper": "https://arxiv.org/abs/2610.18867",
+              "code": "https://github.com/Einsia/EmbodiedEvo",
+              "project": "https://lab.einsia.ai/embodiedevo/"
+            },
+            "note": "Turns Playground interaction into persistent Skills and Lessons, frozen before test scenes. Original paper metrics 44.48/37.82 differ from current official 45.08/38.95.",
+            "dimensions": {
+              "generalizationStd": [
+                34.55,
+                30.33
+              ],
+              "generalizationRand": [
+                35.88,
+                31.33
+              ],
+              "precision": [
+                25.15,
+                16.25
+              ],
+              "longHorizon": [
+                33.83,
+                21.75
+              ],
+              "memory": [
+                79.4,
+                76.67
+              ],
+              "open": [
+                51.81,
+                49.25
+              ],
+              "average": [
+                45.08,
+                38.95
+              ]
+            },
+            "ranking_status": "unranked",
+            "ranking_note": "Official starred entry; excluded from Agent ranking under the current track rules.",
+            "mixed_rank": 11
+          }
+        ],
+        "note": "Before adding the separate current HexaShell entry. HexaShell-Preview scores are preserved as their own historical system; the new figures do not replace Preview measurements."
       }
     ],
     "official_ranked_entries": [
@@ -6172,9 +6830,17 @@
     "ranking_mode": "Separate",
     "mixed_ranked_entries": [
       {
-        "name": "Mibot-RUA",
+        "name": "HexaShell",
         "type": "Agent",
         "mixed_rank": 1,
+        "score": 89.8,
+        "success_rate": 87.52,
+        "is_starred": true
+      },
+      {
+        "name": "Mibot-RUA",
+        "type": "Agent",
+        "mixed_rank": 2,
         "score": 83.95,
         "success_rate": 79.33,
         "is_starred": true
@@ -6182,7 +6848,7 @@
       {
         "name": "SOLVE",
         "type": "Agent",
-        "mixed_rank": 2,
+        "mixed_rank": 3,
         "score": 79.5,
         "success_rate": 74.96,
         "is_starred": true
@@ -6190,7 +6856,7 @@
       {
         "name": "Q0-Preview",
         "type": "Agent",
-        "mixed_rank": 3,
+        "mixed_rank": 4,
         "score": 73.2,
         "success_rate": 67.34,
         "is_starred": true
@@ -6198,7 +6864,7 @@
       {
         "name": "Agent-as-Policy",
         "type": "Agent",
-        "mixed_rank": 4,
+        "mixed_rank": 5,
         "score": 63.46,
         "success_rate": 54.42,
         "is_starred": true
@@ -6206,7 +6872,7 @@
       {
         "name": "GO-3 Nano Preview",
         "type": "Agent + WAM",
-        "mixed_rank": 5,
+        "mixed_rank": 6,
         "score": 61.95,
         "success_rate": 56.71,
         "is_starred": true
@@ -6214,7 +6880,7 @@
       {
         "name": "SenseNova-RoboRSI",
         "type": "Agent + VLA",
-        "mixed_rank": 6,
+        "mixed_rank": 7,
         "score": 57.1,
         "success_rate": 49.17,
         "is_starred": true
@@ -6222,7 +6888,7 @@
       {
         "name": "PyRUA-Lean",
         "type": "Agent",
-        "mixed_rank": 7,
+        "mixed_rank": 8,
         "score": 53.94,
         "success_rate": 48.37,
         "is_starred": true
@@ -6230,7 +6896,7 @@
       {
         "name": "HexaShell-Preview",
         "type": "Agent",
-        "mixed_rank": 8,
+        "mixed_rank": 9,
         "score": 51.98,
         "success_rate": 44.75,
         "is_starred": true
@@ -6238,7 +6904,7 @@
       {
         "name": "JoyAI-VL",
         "type": "Agent",
-        "mixed_rank": 9,
+        "mixed_rank": 10,
         "score": 48.67,
         "success_rate": 41.21,
         "is_starred": true
@@ -6246,7 +6912,7 @@
       {
         "name": "WorldScape-R²SI",
         "type": "Agent + WAM",
-        "mixed_rank": 10,
+        "mixed_rank": 11,
         "score": 45.93,
         "success_rate": 37.31,
         "is_starred": false
@@ -6254,7 +6920,7 @@
       {
         "name": "EmbodiedEvo",
         "type": "Agent",
-        "mixed_rank": 11,
+        "mixed_rank": 12,
         "score": 43.4,
         "success_rate": 36.38,
         "is_starred": true
@@ -6262,7 +6928,7 @@
       {
         "name": "PhysicalRSI",
         "type": "Agent + VLA",
-        "mixed_rank": 12,
+        "mixed_rank": 13,
         "score": 38.12,
         "success_rate": 33.0,
         "is_starred": true
@@ -6270,7 +6936,7 @@
       {
         "name": "GPT-6-Astra",
         "type": "Agent",
-        "mixed_rank": 13,
+        "mixed_rank": 14,
         "score": 27.63,
         "success_rate": 20.36,
         "is_starred": false
@@ -6278,7 +6944,7 @@
       {
         "name": "DeepSeek-Flash",
         "type": "Agent",
-        "mixed_rank": 14,
+        "mixed_rank": 15,
         "score": 2.12,
         "success_rate": 0.84,
         "is_starred": false
@@ -6286,7 +6952,7 @@
       {
         "name": "GPT-5.5",
         "type": "Agent",
-        "mixed_rank": 15,
+        "mixed_rank": 16,
         "score": 0.7,
         "success_rate": 0.42,
         "is_starred": false

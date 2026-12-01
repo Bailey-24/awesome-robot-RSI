@@ -115,7 +115,11 @@ def resource_links(links, keys, css=""):
 
 
 def leaderboard_note(paper, board):
-    for row in (board or {}).get('rows', []):
+    rows = (board or {}).get('rows', [])
+    if paper.get('leaderboard_label'):
+        # A paper can cover both a Preview and a newer named system.
+        rows = sorted(rows, key=lambda row: row.get('name') != paper['leaderboard_label'])
+    for row in rows:
         if row.get('links', {}).get('paper') == paper['links'].get('paper'):
             labels = [value for value in (paper.get('leaderboard_label'), board.get('display_scope')) if value]
             label = f" ({'; '.join(labels)})" if labels else ""
