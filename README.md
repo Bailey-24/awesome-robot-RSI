@@ -6,6 +6,20 @@ Recent papers on robot recursive self-improvement.
 
 ## Papers
 
+### RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving
+
+**First release:** 2026-11-29
+
+![RoboAgentLab Figure B1: a shared agent harness connects robot services and records execution, memory reuse and model-free replay.](assets/papers/roboagentlab.png)
+
+*Jingxiang Guo, Jiaqi Bai, Weize Li, Yujie Zang et al., RoboAgentLab, Figure B1. [Figure source](https://arxiv.org/pdf/2611.39431v1#page=77).*
+
+Links robot execution feedback to reusable memory and tested harness revisions. Its platform study repairs empty-memory prompting, validates the patch, and records its reuse in later robot sessions.
+
+[Paper](https://arxiv.org/abs/2611.39431) · [Code](https://github.com/RoboAgentLab/RoboAgentLab)
+
+[Data](https://huggingface.co/RoboAgentLab/datasets) · [Project](https://roboagentlab.github.io/)
+
 ### Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
 
 **First release:** 2026-11-25
@@ -26,7 +40,7 @@ Studies robot harness design at scale, including pre-test evolution that revises
 
 *Xiang Li et al., solve, Figure 2. [Figure source](https://arxiv.org/html/2611.34750v1#S1.F2).*
 
-Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Controls manipulation with sparse, ordered keyposes and turns offline rollout reflections into compact task rules reused in later episodes. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 79.50 · Success 74.96% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2611.34750)
 
@@ -556,7 +570,9 @@ Checks language-model trajectory rules against a dynamics model before storing t
 
 Locates manipulation failures in an object-centric task graph and selectively repairs stage logic or reusable skills. Full-task tests and paired comparisons decide which revisions to retain for agent-free execution.
 
-[Paper](https://arxiv.org/abs/2611.10510)
+[Paper](https://arxiv.org/abs/2611.10510) · [Code](https://github.com/ZainZh/ReSkill)
+
+[Project](https://zainzh.github.io/ReSkill/)
 
 ### On Agentic Manipulation Policies
 
@@ -786,7 +802,7 @@ Technical report date; the project was announced on 2026-10-17.
 
 *Manifold AI Team, R²SI technical report, Figure 1. [Figure source](https://r2si.worldscape.io/report.pdf#page=2).*
 
-Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (Separate; w/o Open) #1 · Score 45.93 · Success 37.31% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Uses a Robot Agent to execute tasks and a Recursion Agent to improve reusable skills and train the reactive model from rollout feedback. [RoboDojo-Sim Agent (Separate; w/o Open) #1 · Score 45.93 · Success 37.31% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://r2si.worldscape.io/report.pdf)
 
@@ -828,7 +844,7 @@ Evaluates how robot agents improve across repeated attempts, measuring learning 
 
 *Hongcheng Gao, Jianshu Zeng et al., HexaShell v3, Figure 2. CC BY 4.0. [Figure source](https://arxiv.org/html/2610.23479v3#S2.F2).*
 
-Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell; Separate; w/o Open) Unranked* · Score 89.80 · Success 87.52% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Shares general robot-control tools across simulators and physical robots, with optional reusable skills drafted from execution records and reviewed by people. The release adds humanoid and dexterous-hand adapters and a guide for adapting the harness to new platforms. [RoboDojo-Sim Agent (HexaShell; Separate; w/o Open) Unranked* · Score 89.80 · Success 87.52% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.23479) · [Code](https://github.com/HexaFuture/HexaShell)
 
@@ -882,7 +898,7 @@ Keeps revisable user and scene memory for personalized robot assistance. Reflect
 
 *SenseNova et al., embodied-intelligence report, Figure 2. [Figure source](https://arxiv.org/html/2610.22471v2#S2.F2).*
 
-Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.22471) · [Code](https://github.com/OpenSenseNova/SenseNova-RoboRSI)
 
@@ -896,7 +912,7 @@ Studies how training-set experience becomes frozen knowledge packages for robot 
 
 *Wenyi Li et al., EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence. Core method figure from the official paper/project. [Figure source](https://lab.einsia.ai/embodiedevo/).*
 
-Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Learns reusable code Skills and diagnostic Lessons in a practice scene, then transfers them to new scenes without weight updates. Learned artifacts for 42 RoboDojo tasks are now public. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 43.40 · Success 36.38% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.18867) · [Code](https://github.com/Einsia/EmbodiedEvo)
 
@@ -1014,7 +1030,7 @@ Reconstructs tasks in simulation, improves a shared skill library through practi
 
 *Ruiyang Si, Jianxin Bi et al., PyRUA-Lean, Figure 2. [Figure source](https://arxiv.org/html/2610.01939v1/method_red.svg).*
 
-Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-12-01).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Reduces repeated model calls by letting robot agents compose actions and local checks in Python. The repository also releases PyRUA-RSI’s offline-refined task programs, which run without language-model calls during evaluation. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 53.94 · Success 48.37% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.01939) · [Code](https://github.com/DAGroup-PKU/PyRUA-Lean)
 

@@ -960,3 +960,12 @@ All figures are authentic method/overview figures from the linked official paper
 - Original asset: https://arxiv.org/html/2611.32186v1/fr.png
 - Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
 - Changes: none; original author image downloaded unchanged.
+
+## roboagentlab
+
+- File: [roboagentlab.png](papers/roboagentlab.png)
+- Paper: [RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving](https://arxiv.org/abs/2611.39431)
+- Credit: Jingxiang Guo, Jiaqi Bai, Weize Li, Yujie Zang, Haoyuan Deng, Haichao Liu, Puming Jiang, Huang Huang, Peiqi Yu, Zihan Ding, Quanyi Li, Zeyi Li, Jiayi Li, Yanzhe Chen, Yiyuan Pan, Shangtao Li, Siyuan Cen, Haoyi Duan, Chen Gao, Jindou Jia, Jiachen Li, Zhigen Zhao, Kaixin Li, Kevin Qinghong Lin, Kevin Yuchen Ma, Anxing Xiao, Cunjun Yu, Kaiyuan Chen, Yongxi Lai, Shuangyu Xie, Xiaopan Zhang, Haoyu Zhao, Uksang Yoo, Zehao Wang, Yuhang Zheng, Xinyue Zhu, Kaichen Zhou, Zhenyu Wei, Mike Zheng Shou, Ziwei Wang, Yan Wu, Mingyu Ding, Zhuo Xu, Jiachen Li, Yilun Du, Yuke Zhu, Jiajun Wu, David Hsu, Ken Goldberg, Jianfei Yang, Shuicheng Yan, RoboAgentLab, Figure B1.
+- Source and original asset: https://arxiv.org/pdf/2611.39431v1#page=77
+- Original license: https://creativecommons.org/licenses/by-nc-sa/4.0/ (CC BY-NC-SA 4.0).
+- Extraction: cropped only Figure B1 from PDF page 77 at 216 dpi, rectangle (69, 53, 527, 371) PDF points. No redrawing or content changes. The figure retains its original license; the repository MIT and platform Apache-2.0 licenses do not relicense it.
