@@ -6,6 +6,18 @@ Recent papers on robot recursive self-improvement.
 
 ## Papers
 
+### Cléo: From Robot-Use To Robot-Dev Agents
+
+**First release:** 2026-12-01
+
+![Cléo method overview: rebuild a real scene in simulation, generate teacher demonstrations, train a student and deploy it; simulation and real loops revise DAgger data and simulation.](assets/papers/cleo.png)
+
+*Junyi Zhang, Wenli Xiao, Zihan Wang, Jiaxin Ge et al., Cléo, original method overview. [Figure source](https://cleo.blog/#pf).*
+
+Builds simulations and teacher policies, then trains robot policies that execute in real time. Failures in simulation and real-robot rollouts guide DAgger corrections, simulation revisions and repeated retraining.
+
+[Paper](https://cleo.blog/)
+
 ### RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving
 
 **First release:** 2026-11-29

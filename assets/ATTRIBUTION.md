@@ -969,3 +969,12 @@ All figures are authentic method/overview figures from the linked official paper
 - Source and original asset: https://arxiv.org/pdf/2611.39431v1#page=77
 - Original license: https://creativecommons.org/licenses/by-nc-sa/4.0/ (CC BY-NC-SA 4.0).
 - Extraction: cropped only Figure B1 from PDF page 77 at 216 dpi, rectangle (69, 53, 527, 371) PDF points. No redrawing or content changes. The figure retains its original license; the repository MIT and platform Apache-2.0 licenses do not relicense it.
+
+## cleo
+
+- File: [cleo.png](papers/cleo.png)
+- Report: [Cléo: From Robot-Use To Robot-Dev Agents](https://cleo.blog/)
+- Credit: Junyi Zhang, Wenli Xiao, Zihan Wang, Jiaxin Ge, Chuyao Fu, Haozhe Jiang, Ken Zheng, Shaofeng Yin, Xiuyu Li, Pieter Abbeel, Guanya Shi, Trevor Darrell, Angjoo Kanazawa, Haiwen Feng, Cléo, original method overview.
+- Source and original figure: https://cleo.blog/#pf
+- Extraction: static browser capture of the author HTML method figure only, at a 1600×1100 viewport and device scale 2, using author-provided video posters. Original images, labels, arrows and caption are unchanged; no redrawing.
+- Rights: no explicit figure-reuse license is declared on the author page. Copyright remains with the original authors; the catalogue MIT license does not relicense this figure.

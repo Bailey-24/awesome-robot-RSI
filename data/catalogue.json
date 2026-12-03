@@ -1,10 +1,71 @@
 {
   "title": "Awesome Robot RSI",
   "description": "Recent papers on robot recursive self-improvement.",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "cutoff": "2026-07-01",
   "repository": "https://github.com/Bailey-24/awesome-robot-RSI",
   "papers": [
+    {
+      "id": "cleo",
+      "title": "Cléo: From Robot-Use To Robot-Dev Agents",
+      "date": "2026-12-01",
+      "date_source": "https://x.com/junyi42/status/2127845681163599947",
+      "date_evidence": "The author Junyi Zhang announcement is timestamped 2026-12-01T19:21:58.000Z in the official X syndication response. The author homepage lists the release in December 2026. The canonical report is a research blog; no Cléo-specific arXiv paper is linked by it, so no arXiv identifier/date is invented.",
+      "authors": [
+        "Junyi Zhang",
+        "Wenli Xiao",
+        "Zihan Wang",
+        "Jiaxin Ge",
+        "Chuyao Fu",
+        "Haozhe Jiang",
+        "Ken Zheng",
+        "Shaofeng Yin",
+        "Xiuyu Li",
+        "Pieter Abbeel",
+        "Guanya Shi",
+        "Trevor Darrell",
+        "Angjoo Kanazawa",
+        "Haiwen Feng"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Builds simulations and teacher policies, then trains robot policies that execute in real time. Failures in simulation and real-robot rollouts guide DAgger corrections, simulation revisions and repeated retraining.",
+      "loop": "Student rollout failures → teacher corrections from corresponding simulator states and revisions to simulation coverage → retain corrective demonstrations and retrain policies → evaluate later policy checkpoints in simulation and on real robots.",
+      "setting": "Author research blog: simulated teacher development with privileged state, student behavior cloning and DAgger, and real-robot deployment. Student options include post-trained π0.5 and NAT-action-token Qwen3.6-35B-A3B; a separate fine-tuned Qwen3.8-27B chooses skills asynchronously.",
+      "evidence": "The author report explicitly describes both repeated simulation and real-rollout-driven improvement loops, including widening simulated cup landing ranges after real failures. The pickup chart reports improvement across V1–V6 from 14.3% to 94.3% in simulation and from 18.3% to 88.3% on real robots, using 70 simulation trials and 60 real trials per version with different objects and 95% Wilson confidence intervals. The base model is separately reported at 0%; it is not V1. These are author-reported pickup success rates, not RoboDojo Score, a full-track rank or an independently reproduced result. Other demonstrations cover reactive, precision, forceful and six-arm tasks but do not establish aggregate success rates for those tasks. Zero task-specific human demos describes the main pipeline; the explicitly limited shoelace/box-folding simulation demonstrations require reference videos and human guidance. Deformable rope and paper remain difficult to simulate. The canonical page links base models and related work, not released Cléo-specific code, training data or trained checkpoints; those missing resources are omitted.",
+      "links": {
+        "paper": "https://cleo.blog/"
+      },
+      "figure": {
+        "path": "assets/papers/cleo.png",
+        "alt": "Cléo method overview: rebuild a real scene in simulation, generate teacher demonstrations, train a student and deploy it; simulation and real loops revise DAgger data and simulation.",
+        "source": "https://cleo.blog/#pf",
+        "original_url": "https://cleo.blog/#pf",
+        "credit": "Junyi Zhang, Wenli Xiao, Zihan Wang, Jiaxin Ge et al., Cléo, original method overview.",
+        "license_note": "No explicit figure-reuse license is declared on the author page. Original authors retain copyright; the catalogue MIT license does not relicense this figure.",
+        "extraction": "Static browser capture of only the original HTML method figure #pf at a 1600×1100 viewport and device scale 2. Author-supplied video posters are displayed with video downloads disabled; original images, arrows, labels and caption are unchanged. No redrawing or generated illustration.",
+        "sha256": "78e0ecc2ca6a4e788d20289c2d8cb7824e7828f86326d42d095b7b0cdf5db872"
+      },
+      "sources": [
+        "https://cleo.blog/",
+        "https://cleo.blog/#pipeline",
+        "https://cleo.blog/#pickup",
+        "https://x.com/junyi42/status/2127845681163599947",
+        "https://cdn.syndication.twimg.com/tweet-result?id=2127845681163599947&token=1",
+        "https://www.junyi42.com/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit c0c2127258f60e4aa410a55f1c1625443ed15860; independently verified against the author research report, method figure, chart description and timestamped author announcement.",
+      "checked_at": "2026-12-03",
+      "publication": {
+        "type": "Research blog",
+        "year": 2026,
+        "source": "https://cleo.blog/"
+      },
+      "verification": {
+        "report_sha256": "81581a0e61e1a16c7ab5f503070d20540ce270e5027178c520d52773274297f8",
+        "announcement_created_at": "2026-12-01T19:21:58.000Z",
+        "resource_note": "No Cléo-specific Code, Data or Models link was available on the canonical page at verification. Third-party base checkpoints and references are not represented as Cléo releases."
+      }
+    },
     {
       "id": "roboagentlab",
       "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
