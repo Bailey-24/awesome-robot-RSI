@@ -1,10 +1,590 @@
 {
   "title": "Awesome Robot RSI",
   "description": "Recent papers on robot recursive self-improvement.",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "cutoff": "2026-07-01",
   "repository": "https://github.com/Bailey-24/awesome-robot-RSI",
   "papers": [
+    {
+      "id": "activemoma",
+      "title": "ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation",
+      "date": "2026-12-02",
+      "date_source": "https://arxiv.org/abs/2612.03729",
+      "date_evidence": "Submission history From: Lin Qian [ view email ] [v1] Wed, 2 Dec 2026 12:26:21 UTC (9,181 KB)",
+      "authors": [
+        "Lin Qian",
+        "Yuehao Huang",
+        "Xinhai Li",
+        "Xiaotao Zhang",
+        "Xuanrui Cui",
+        "Hujun Yin",
+        "Chenjia Bai",
+        "Xuelong Li"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Tests candidate recoveries from a student’s own simulator failures, then trains it to retry only when recovery is feasible. Verified outcomes also teach skill parameters and alternative targets for replanning.",
+      "loop": "Student failure states → execute proposed retries after restoring snapshots → supervise retry/replan, parameters and target → update the compact policy.",
+      "setting": "BEHAVIOR-1K mobile manipulation and zero-shot physical deployment through shared skills.",
+      "evidence": "The 8B student is updated from its own failures rather than only imitating untested teacher replies. The author reports 72.4% on unseen instances of six household tasks versus 66.4% without verification. Recoverability is relative to the candidates actually tested, not an exhaustive proof. The HF release is a LoRA adapter for Qwen3-VL-8B-Instruct, not a standalone full 8B checkpoint; data excludes in-memory simulator snapshots.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.03729",
+        "project": "https://activemoma.github.io/",
+        "code": "https://github.com/Gamma-Robot/ActiveMoMa",
+        "data": "https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data",
+        "models": "https://huggingface.co/GammaRobotics/ActiveMoMa"
+      },
+      "figure": {
+        "path": "assets/papers/activemoma.png",
+        "source": "https://arxiv.org/html/2612.03729v1#S3.F3",
+        "original_url": "https://arxiv.org/html/2612.03729v1/overview.png",
+        "sha256": "06c7ab89abf58aafa40adc61a043ca9012c5b31c5446dd54795b61f9657ed800",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "ActiveMoMa Figure 3: Tests candidate recoveries from a student’s own simulator failures, then trains it to retry only when recovery is feasible.",
+        "credit": "Lin Qian et al., ActiveMoMa, Figure 3.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.03729",
+        "https://arxiv.org/html/2612.03729v1",
+        "https://arxiv.org/html/2612.03729v1#S3.F3",
+        "https://activemoma.github.io/",
+        "https://github.com/Gamma-Robot/ActiveMoMa",
+        "https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data",
+        "https://huggingface.co/GammaRobotics/ActiveMoMa",
+        "https://github.com/Gamma-Robot/ActiveMoMa/blob/48ef55138ee5ce0585638301a8846ba65b0975dc/scripts/distillation/recover_probes.py"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "resource_releases": {
+        "code": "https://github.com/Gamma-Robot/ActiveMoMa",
+        "commit": "48ef55138ee5ce0585638301a8846ba65b0975dc",
+        "license": "MIT",
+        "path_count": 249,
+        "huggingface": [
+          {
+            "id": "GammaRobotics/ActiveMoMa",
+            "revision": "bafbde678be2631eff91cff528758387bd7878e8",
+            "license": "cc-by-nc-4.0",
+            "actual_files": 1,
+            "sample_files": [
+              {
+                "path": "adapter_model.safetensors",
+                "bytes": 174663096,
+                "sha256": "b9967b7a9b23fb9ae25c6090aa8dceff6d8f5833dc97bf1ac51945603030480a"
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          },
+          {
+            "id": "GammaRobotics/ActiveMoMa-Data",
+            "revision": "58d30426a7dd8353f11105763273deb10af25a28",
+            "license": "cc-by-nc-4.0",
+            "actual_files": 14,
+            "sample_files": [
+              {
+                "path": "decision_test/replies/activemoma.jsonl",
+                "bytes": 59162,
+                "sha256": null
+              },
+              {
+                "path": "decision_test/replies/activemoma_seed2.jsonl",
+                "bytes": 60545,
+                "sha256": null
+              },
+              {
+                "path": "decision_test/replies/dagger.jsonl",
+                "bytes": 68310,
+                "sha256": null
+              },
+              {
+                "path": "decision_test/replies/gpt6_teacher.jsonl",
+                "bytes": 61448,
+                "sha256": null
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          }
+        ]
+      }
+    },
+    {
+      "id": "embodievo",
+      "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+      "date": "2026-12-02",
+      "date_source": "https://arxiv.org/abs/2612.03276",
+      "date_evidence": "Submission history From: Zhifeng Gu [ view email ] [v1] Wed, 2 Dec 2026 06:51:26 UTC (2,435 KB)",
+      "authors": [
+        "Zhifeng Gu",
+        "Ying Chen",
+        "Zhe Hu",
+        "Rui Jiang",
+        "Zhengjie Zhang",
+        "Lei Yi",
+        "Wenwei Zhang",
+        "Yixiao Ge",
+        "Bing Wang"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Stores reusable experiences as edges in a graph of physical states. Execution feedback jointly revises experiences and their relationships, so later tasks can compose a more consistent set of skills.",
+      "loop": "Execute tasks with retrieved experience paths → collect outcome/use records → jointly edit state nodes and experience edges → retain the graph for the next batch.",
+      "setting": "EB-Habitat, EB-ALFRED and EmbodiedCLBench simulations with frozen underlying model parameters.",
+      "evidence": "The method explicitly evaluates held-out task success after batches of experience evolution. Improvements reported over the strongest baselines are 9.0, 5.7 and 10.0 percentage points on the three stated benchmarks; these are simulation task results, not RoboDojo scores. Distinct work from the previously collected EmbodiedEvo.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.03276"
+      },
+      "figure": {
+        "path": "assets/papers/embodievo.png",
+        "source": "https://arxiv.org/html/2612.03276v1#S2.F2",
+        "original_url": "https://arxiv.org/html/2612.03276v1/framework.png",
+        "sha256": "5de7e571b4b3f03fac3ad9c219346405c04e1c3fec4806a37c09ba911538adaf",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "EmbodiEvo Figure 2: Stores reusable experiences as edges in a graph of physical states.",
+        "credit": "Zhifeng Gu et al., EmbodiEvo, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.03276",
+        "https://arxiv.org/html/2612.03276v1",
+        "https://arxiv.org/html/2612.03276v1#S2.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "opd-physical",
+      "title": "On-Policy Distillation for Compact VLM Planners in Physical Harnesses",
+      "date": "2026-12-02",
+      "date_source": "https://arxiv.org/abs/2612.03077",
+      "date_evidence": "Submission history From: Junhong Li [ view email ] [v1] Wed, 2 Dec 2026 03:33:02 UTC (3,667 KB)",
+      "authors": [
+        "Junhong Li",
+        "Yifan Niu",
+        "Han Xiao",
+        "Dongyi Liu",
+        "Chen Zhang",
+        "Yan Zhou",
+        "Jia Li"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Trains a compact VLM planner on states reached by its own robot rollouts, including failures. A frozen teacher supervises the recorded observations and response prefixes, while the physical harness stays fixed.",
+      "loop": "Collect fresh student rollouts → teacher scores the student’s own histories/prefixes → update student weights → collect new rollouts.",
+      "setting": "Fixed physical harness; LIBERO-Pro and a declared 700-case LIBERO-Plus subset.",
+      "evidence": "On-policy feedback updates the planner, not the harness or shared read-only memory. Author success is 65.1% on Pro and 59.57% on the Plus subset, 7.75 and 4.43 points above offline SFT. The 3.15× throughput is a matched shared-request replay measurement, not robot control speed. The official repository contains only README/LICENSE and explicitly says implementation release is pending; no Code button is displayed.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.03077"
+      },
+      "figure": {
+        "path": "assets/papers/opd-physical.png",
+        "source": "https://arxiv.org/html/2612.03077v1#S3.F2",
+        "original_url": "https://arxiv.org/html/2612.03077v1/fig/direct_opd_forward.png",
+        "sha256": "fbc27a1aca2c1a66fd230bafcddb17db667a532b0f2a1c944dec980a53c36243",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "On-Policy Distillation Figure 2: Trains a compact VLM planner on states reached by its own robot rollouts, including failures.",
+        "credit": "Junhong Li et al., On-Policy Distillation, Figure 2.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.03077",
+        "https://arxiv.org/html/2612.03077v1",
+        "https://arxiv.org/html/2612.03077v1#S3.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "resoar",
+      "title": "ReSOAR: Towards Responsive and Self-organizing Agentic Robot Systems",
+      "date": "2026-12-02",
+      "date_source": "https://arxiv.org/abs/2612.02952",
+      "date_evidence": "Submission history From: Jiajun Liu [ view email ] [v1] Wed, 2 Dec 2026 00:58:17 UTC (1,900 KB) [v2] Thu, 3 Dec 2026 06:30:28 UTC (1,898 KB)",
+      "authors": [
+        "Jan Stiefel",
+        "Arthur Alleaume",
+        "Jonathan Allen",
+        "Qi Wu",
+        "Brendan Tidd",
+        "Jiajun Liu"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Compiles task graphs and reusable steps while fast reflexes handle real-time events. Physical calibration trials update motion primitives, so later commands reuse measured speed and stopping behavior.",
+      "loop": "Generated calibration graph executes physical trials → measure shuffling/coasting/turn overshoot → update motion primitive parameters → reuse in later commands and saved skills.",
+      "setting": "Razmo sensor head on a physical Unitree G1; open-ended tasks, learned reflex demonstrations and motion calibration.",
+      "evidence": "The inclusion rests on the explicitly retained calibration update and reusable successful steps, not interrupt responsiveness or prompt-based reflex creation alone. The agent measures a minimum walking speed around 0.2 m/s, coasting around 0.22 m and 10–15-degree turn overshoot; the primitives then use these measurements. Reported demonstrations are limited and do not establish broad autonomous recursive gains. First release is December 2; v2 is used for the original architecture figure.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.02952"
+      },
+      "figure": {
+        "path": "assets/papers/resoar.png",
+        "source": "https://arxiv.org/pdf/2612.02952v2#page=2",
+        "original_url": "https://arxiv.org/pdf/2612.02952v2#page=2",
+        "sha256": "71eebdbebe857afef804da1892f17b88cdf7c1f91ea7990c965461398751e4d4",
+        "extraction": "Rendered only Figure 2 from the original arXiv v2 PDF page 2 at 216 dpi, rectangle (313, 54, 563, 277) PDF points. No redrawing or content changes.",
+        "alt": "ReSOAR Figure 2: Compiles task graphs and reusable steps while fast reflexes handle real-time events.",
+        "credit": "Jan Stiefel et al., ReSOAR, Figure 2.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.02952",
+        "https://arxiv.org/html/2612.02952v2",
+        "https://arxiv.org/pdf/2612.02952v2#page=2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "neso",
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "date": "2026-12-01",
+      "date_source": "https://arxiv.org/abs/2612.02557",
+      "date_evidence": "Submission history From: Kun Xiang [ view email ] [v1] Tue, 1 Dec 2026 18:32:32 UTC (11,542 KB)",
+      "authors": [
+        "Kehan Li",
+        "Kun Xiang",
+        "Zesen Cheng",
+        "Pengchong Qiao",
+        "Minghao Zhu",
+        "Bohan Hou",
+        "Xin Li",
+        "Minghua Zeng",
+        "Siteng Huang",
+        "Yaxi Zhao",
+        "Xu Wang",
+        "Siheng Li",
+        "Chengju Liu",
+        "Jianfei Yang",
+        "Deli Zhao",
+        "Mingxiu Chen"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Uses measured task progress, a staged curriculum and reinforcement learning to train robot-use policies without expert demonstrations. Successful rollouts from the larger policy train a smaller model, which then continues learning through interaction.",
+      "loop": "Simulated policy rollouts → verifiable progress/outcome rewards → staged RL updates → retain successful trajectories for 4B distillation and further RL.",
+      "setting": "LIBERO-Spatial training with single-arm Franka; perturbation tests, dual-arm RoboDojo pickup and real OpenArm transfer.",
+      "evidence": "Reported Neso-27B success is 70.6% on LIBERO-Spatial after about 1,000 H100-equivalent GPU-hours, 60.0% on only RoboDojo General Pick-up, and 12/40 on four real tasks. The pickup result is not a full-track official rank/Score. Neso-4B reaches 71.6% on Spatial after distillation and RL. Released code supplies harness/rollout/evaluation integrations; a complete RL training implementation is not inferred from the paper. The verified Neso-18K data has 18,249 successful trajectories.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.02557",
+        "project": "https://molinx.com/research/neso/",
+        "code": "https://github.com/molinx-ai/Neso",
+        "data": "https://huggingface.co/datasets/molinx-ai/neso-distillation-18k",
+        "models": "https://huggingface.co/collections/molinx-ai/neso"
+      },
+      "figure": {
+        "path": "assets/papers/neso.png",
+        "source": "https://arxiv.org/html/2612.02557v1#S2.F3",
+        "original_url": "https://arxiv.org/html/2612.02557v1/training-pipeline.png",
+        "sha256": "1f16abd8b8fd3dc6982d343b1b413ffefc9cded39411808ebe87b890f22d7af3",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "Neso Figure 3: Uses measured task progress, a staged curriculum and reinforcement learning to train robot-use policies without expert demonstrations.",
+        "credit": "Kehan Li et al., Neso, Figure 3.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.02557",
+        "https://arxiv.org/html/2612.02557v1",
+        "https://arxiv.org/html/2612.02557v1#S2.F3",
+        "https://molinx.com/research/neso/",
+        "https://github.com/molinx-ai/Neso",
+        "https://huggingface.co/datasets/molinx-ai/neso-distillation-18k",
+        "https://huggingface.co/collections/molinx-ai/neso"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "resource_releases": {
+        "code": "https://github.com/molinx-ai/Neso",
+        "commit": "349653bdfda5c39f6418492be350ae929624d474",
+        "license": "No license verified for the code repository",
+        "path_count": 159,
+        "huggingface": [
+          {
+            "id": "molinx-ai/Neso-27B",
+            "revision": "dfdcc8ad625a44c0e1c7d21b629b8574aa8f8d66",
+            "license": "apache-2.0",
+            "actual_files": 12,
+            "sample_files": [
+              {
+                "path": "model-00001-of-00012.safetensors",
+                "bytes": 4630248584,
+                "sha256": "986746e0baa14fc0bf27e63e47af7d5283668e61af6845932ce0eaaad6651946"
+              },
+              {
+                "path": "model-00002-of-00012.safetensors",
+                "bytes": 4630248504,
+                "sha256": "fa9539c8114a5d7f8cb649f77a42c7f6932ac16efb7296ba7421470d59e41576"
+              },
+              {
+                "path": "model-00003-of-00012.safetensors",
+                "bytes": 4630250184,
+                "sha256": "c06de32018b79aae76194e22fb3d9e78b0a088b853a6b860bfe8e87e7f9e0d01"
+              },
+              {
+                "path": "model-00004-of-00012.safetensors",
+                "bytes": 4630250224,
+                "sha256": "be382439aa29467a5f8e774619a97be6420b287a4873fde0de48eee8dd03c91a"
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          },
+          {
+            "id": "molinx-ai/Neso-4B",
+            "revision": "76f75446e79cadde4990f2fce670cb3d394f69b4",
+            "license": "apache-2.0",
+            "actual_files": 2,
+            "sample_files": [
+              {
+                "path": "model-00001-of-00002.safetensors",
+                "bytes": 4659908232,
+                "sha256": "2ba70337524b4f25a11b1a2ccc1ea5cd0394a8d5dbb0cb158b79cc80e0a4a8af"
+              },
+              {
+                "path": "model-00002-of-00002.safetensors",
+                "bytes": 4659912944,
+                "sha256": "28886fbe0dba349656cfaddc5e63af6f6fddd87e2a7aa66eb6ed2df5eaadd99f"
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          },
+          {
+            "id": "molinx-ai/Neso-18K",
+            "revision": "68c367810eb45a50b61722440dd9f293f9b1e8f2",
+            "license": "mit",
+            "actual_files": 191,
+            "sample_files": [
+              {
+                "path": "data/train-00000-of-00191.parquet",
+                "bytes": 254390822,
+                "sha256": "dec2c0a27884daff9729ca7e8debea049646a1dff61ac0829a7cd925288b7277"
+              },
+              {
+                "path": "data/train-00001-of-00191.parquet",
+                "bytes": 266655365,
+                "sha256": "48f0485e1cf4e663dadb9b82d00acf070b0ad8d6fa64b0dec6c29565768cf456"
+              },
+              {
+                "path": "data/train-00002-of-00191.parquet",
+                "bytes": 264504305,
+                "sha256": "824a23bc1d6a7e40cb26938d29d02b1cc2aaa4b97560eae47259ffd33969e378"
+              },
+              {
+                "path": "data/train-00003-of-00191.parquet",
+                "bytes": 240109723,
+                "sha256": "d51b1b837514818ed1b94ac87f2f2b438a20c96a8c5156f5d7ce2b503c1fa6ed"
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          }
+        ],
+        "note": "Verified real rollout, harness and evaluation source; not a full RL training-code release. Model checkpoints are Apache-2.0; dataset MIT is separate from the unverified code license."
+      }
+    },
+    {
+      "id": "gigaevo-robotics",
+      "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+      "date": "2026-12-01",
+      "date_source": "https://arxiv.org/abs/2612.02290",
+      "date_evidence": "Submission history From: Egor Cherepanov [ view email ] [v1] Tue, 1 Dec 2026 17:38:20 UTC (27,039 KB)",
+      "authors": [
+        "Egor Cherepanov",
+        "Nikita Kachaev",
+        "Aleksandr Ermakov",
+        "Aleksei Staroverov",
+        "Anatoly Onishchenko",
+        "Damir Shodiev",
+        "Artem Pshenitsyn",
+        "Andrei Spiridonov",
+        "Konstantin Soshin",
+        "Alexander Krapukhin",
+        "Viktoriia Zinkovich",
+        "Victoria Smirnova",
+        "Vlad Shakhuro",
+        "Dmitry Yudin",
+        "Aleksandr I. Panov",
+        "Alexey K. Kovalev",
+        "Tatiana Zemskova"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Evolves closed-loop robot programs by comparing parent and candidate rollouts on matching scenes. Search experience becomes a persistent library of executable skills, insights and planners for later tasks.",
+      "loop": "Paired parent/offspring rollouts → diagnose regressions and mutate programs → quality-diversity selection → retain cross-task skills and planners.",
+      "setting": "Long-horizon BEHAVIOR-1K, unseen RoboCasa365 kitchens, tabletop memory benchmarks and real-to-sim-to-real transfer.",
+      "evidence": "The paper distinguishes within-episode controller state, within-task evolutionary memory and a persistent cross-task library. Its 0.689 mean Q-score covers 14 reported BEHAVIOR-1K tasks; other benchmark success rates use separate protocols. The author project URL returned 404, so no unavailable Project or unverified Code/Models links are displayed.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.02290"
+      },
+      "figure": {
+        "path": "assets/papers/gigaevo-robotics.png",
+        "source": "https://arxiv.org/html/2612.02290v1#S0.F1",
+        "original_url": "https://arxiv.org/html/2612.02290v1/visual-abstract.png",
+        "sha256": "264f546e3b72aea562f997ecdb2534064bda0fb97527e71df9fbd65ce54cd714",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "GigaEvo-Robotics Figure 1: Evolves closed-loop robot programs by comparing parent and candidate rollouts on matching scenes.",
+        "credit": "Egor Cherepanov et al., GigaEvo-Robotics, Figure 1.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.02290",
+        "https://arxiv.org/html/2612.02290v1",
+        "https://arxiv.org/html/2612.02290v1#S0.F1"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "kard",
+      "title": "KnowinAgent-for-RoboDojo Technical Report",
+      "date": "2026-12-01",
+      "date_source": "https://arxiv.org/abs/2612.01893",
+      "date_evidence": "Submission history From: Yehang Zhang [ view email ] [v1] Tue, 1 Dec 2026 14:23:37 UTC (25,386 KB)",
+      "authors": [
+        "Chunyang Zhang",
+        "Chenxu Wang",
+        "Yehang Zhang",
+        "Haojian Huang",
+        "Wenqian Li",
+        "Dan Qiao",
+        "Zhenqiu Zhou",
+        "Ruize Gao",
+        "Binghui Xie",
+        "Peiran Dong",
+        "Yingjie Xu",
+        "Leyi Wu",
+        "Bohan Zhou",
+        "Shiyuan Deng",
+        "Haozhi Wang",
+        "Han Yang",
+        "Chunchun Yang",
+        "Yangkai Wei",
+        "Tianyi Zhang",
+        "Kaiwen Zhou",
+        "Zexi Li",
+        "Yinchuan Li"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Refines reusable manipulation instructions and Python helpers during scored practice. Cross-run review removes scene-specific constants before the skill is frozen for testing in new layouts.",
+      "loop": "Scored practice → edit task skill → review records across runs and strip scene constants → freeze the revised skill for new scenes.",
+      "setting": "Fixed VLM, bimanual RoboDojo, RoboTwin and physical dual-arm trials.",
+      "evidence": "The report explicitly predates the November 14 RoboDojo Agent-rule update. Its local 270-episode mean Score 87.60/100 and 82.8% success are paper experiments, not the current official board. Skills transfer unchanged to 11/12 randomized variants; active geometry is measured at runtime. The original PDF calls the architecture Figure 2 on page 4, whereas the HTML caption numbering differs; the figure credit follows the actual PDF source.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01893"
+      },
+      "figure": {
+        "path": "assets/papers/kard.png",
+        "source": "https://arxiv.org/pdf/2612.01893v1#page=4",
+        "original_url": "https://arxiv.org/pdf/2612.01893v1#page=4",
+        "sha256": "116b99afff509f199dfc55fb3d3b1d66e73f173361d7f47faba058a1446e8b48",
+        "extraction": "Rendered only Figure 2 from the original arXiv v1 PDF page 4 at 216 dpi, rectangle (77, 55, 539, 304) PDF points. No redrawing or content changes.",
+        "alt": "KnowinAgent-for-RoboDojo Technical Report, Figure 2: Scored practice → edit task skill → review records across runs and strip scene constants → freeze the revised skill for new scenes.",
+        "credit": "Chunyang Zhang et al., KnowinAgent-for-RoboDojo Technical Report, Figure 2.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.01893",
+        "https://arxiv.org/html/2612.01893v1",
+        "https://arxiv.org/pdf/2612.01893v1#page=4"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "scar",
+      "title": "SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation",
+      "date": "2026-12-01",
+      "date_source": "https://arxiv.org/abs/2612.01225",
+      "date_evidence": "Submission history From: Zhifeng Rao [ view email ] [v1] Tue, 1 Dec 2026 08:02:51 UTC (16,884 KB)",
+      "authors": [
+        "Zhifeng Rao",
+        "Xiaoyu Guo",
+        "Bo Ren",
+        "Zhen Tian",
+        "Min Wang",
+        "Mingkai Zheng"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Uses stage contracts and execution traces to identify which manipulation skills or prompts need repair. Revised capabilities are retained for bounded retries, while verified stage receipts preserve completed work during replanning.",
+      "loop": "Execution traces from near-success failures → targeted skill/prompt revisions → bounded restart and evaluation → retain revised capabilities.",
+      "setting": "RoboDojo-Sim, physical Cobot Magic trials and offline demonstration-to-trajectory generation.",
+      "evidence": "Within-episode ledger updates are distinct from the across-episode skill/prompt refinement. The paper reports 34.37% to 36.12% macro success over its 6,300-episode setup, not a current official RoboDojo rank/Score. Physical 8/10 completion follows human-guided pre-evaluation refinement and is not fully autonomous learning. The L2 mechanism-selection diagram is a framework description; broad verified recursive gains are not inferred.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01225"
+      },
+      "figure": {
+        "path": "assets/papers/scar.png",
+        "source": "https://arxiv.org/html/2612.01225v1#S2.F2",
+        "original_url": "https://arxiv.org/html/2612.01225v1/figure_04.png",
+        "sha256": "1ce9add794c76201e18b63dfb9006558133f733b88cdd16b5d09d4f668d87d4f",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "SCAR Figure 2: Uses stage contracts and execution traces to identify which manipulation skills or prompts need repair.",
+        "credit": "Zhifeng Rao et al., SCAR, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.01225",
+        "https://arxiv.org/html/2612.01225v1",
+        "https://arxiv.org/html/2612.01225v1#S2.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "touchmem",
+      "title": "TouchMem: Improving Embodied Coding Agents with Tactile Memory",
+      "date": "2026-12-01",
+      "date_source": "https://arxiv.org/abs/2612.01109",
+      "date_evidence": "Submission history From: Jizhong Li [ view email ] [v1] Tue, 1 Dec 2026 06:49:59 UTC (22,522 KB)",
+      "authors": [
+        "Jizhong Li",
+        "Mufan Shi",
+        "Nan Min",
+        "DaLi Zhou",
+        "Shunlin Lu",
+        "Ziyi Ye",
+        "Zuxuan Wu",
+        "Yu-Gang Jiang"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Turns tactile execution records into reusable, measurement-backed manipulation skills. Later episodes retrieve those skills, check them against live contact signals, and revise or remove rules that no longer hold.",
+      "loop": "Tactile contacts and execution logs → compress contact events and extract skills → test against new episode outcomes → retain, revise or remove rules.",
+      "setting": "TouchMem-Bench with eight simulated tasks and two physical contact-rich tasks.",
+      "evidence": "Section 3 explicitly retains and revises tactile skills across episodes, separate from within-episode contact records. Reported 86.3% representation-evaluation and 77.5% memory-evaluation success use different experiments and are not a combined rate. The released MIT implementation includes actual tactile services, task wrappers, memory routing and evidence-backed skills; no simulator or robot results were independently reproduced.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01109",
+        "project": "https://flyingc2004.github.io/TouchMem/",
+        "code": "https://github.com/FVL-Repo/TouchMem"
+      },
+      "figure": {
+        "path": "assets/papers/touchmem.png",
+        "source": "https://arxiv.org/html/2612.01109v1#S3.F2",
+        "original_url": "https://arxiv.org/html/2612.01109v1/fig02_memory_architecture.png",
+        "sha256": "4c8109278f098aa75b99b824d90b78515ab9bbca333b8abdf00c37020b206a78",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "TouchMem Figure 2: Turns tactile execution records into reusable, measurement-backed manipulation skills.",
+        "credit": "Jizhong Li et al., TouchMem, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2612.01109",
+        "https://arxiv.org/html/2612.01109v1",
+        "https://arxiv.org/html/2612.01109v1#S3.F2",
+        "https://flyingc2004.github.io/TouchMem/",
+        "https://github.com/FVL-Repo/TouchMem",
+        "https://github.com/FVL-Repo/TouchMem/blob/f4619d42ed4ebe78df029c23258e54005250196a/TouchMem/tactile_skills/library.py"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "resource_releases": {
+        "code": "https://github.com/FVL-Repo/TouchMem",
+        "commit": "f4619d42ed4ebe78df029c23258e54005250196a",
+        "license": "MIT",
+        "path_count": 842
+      }
+    },
     {
       "id": "cleo",
       "title": "Cléo: From Robot-Use To Robot-Dev Agents",
@@ -65,6 +645,382 @@
         "announcement_created_at": "2026-12-01T19:21:58.000Z",
         "resource_note": "No Cléo-specific Code, Data or Models link was available on the canonical page at verification. Third-party base checkpoints and references are not represented as Cléo releases."
       }
+    },
+    {
+      "id": "harness2",
+      "title": "Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+      "date": "2026-11-30",
+      "date_source": "https://arxiv.org/abs/2611.41846",
+      "date_evidence": "Submission history From: Jiayi Yu [ view email ] [v1] Mon, 30 Nov 2026 18:39:03 UTC (7,596 KB) [v2] Tue, 1 Dec 2026 18:54:50 UTC (7,604 KB)",
+      "authors": [
+        "Zekai Li",
+        "Jiayi Yu",
+        "Jinlu Zhang",
+        "Leyao Wei",
+        "Xinze Liu",
+        "Zekun Qi",
+        "Yuxuan Wan",
+        "Luyang Niu",
+        "Sikai Liang",
+        "Ruixi Yu",
+        "Xuchuan Chen",
+        "Zhuo Cao",
+        "Dairu Liu",
+        "Yintianrun Zhang",
+        "YingSheng Zhang",
+        "He Wang",
+        "Yizhou Wang",
+        "Li Yi"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Uses an outer coding agent to build learned skills and visual localizers for fine manipulation. Failures of the deployed harness trigger retraining, program repair, interface changes or a revised division of control.",
+      "loop": "Inner-harness rollouts → find the earliest unreliable stage and diagnose its cause → retrain or revise tools/interfaces/allocation → evaluate and freeze the improved harness.",
+      "setting": "Eight fine-grained RoboDojo tasks and two physical dual-arm insertion tasks.",
+      "evidence": "The paper explicitly describes coverage-driven data resampling/retraining and program/interface/allocation repair from rollout failures. Reported 69.0% versus 38.5% averages are over eight selected tasks and different declared baselines, not a current full-track official board result. Physical tests do not use real-robot demonstrations. v2 is used for the method figure; first release remains November 30.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.41846",
+        "project": "https://galaxygeneralrobotics.github.io/Harness-2/"
+      },
+      "figure": {
+        "path": "assets/papers/harness2.png",
+        "source": "https://arxiv.org/html/2611.41846v2#S3.F2",
+        "original_url": "https://arxiv.org/html/2611.41846v2/pipeline-arxiv.png",
+        "sha256": "04ff4f419ea3a30fd9611baa4d1805f58ac1b6393db412a522bdb8029bb27403",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "Harness² Figure 2: Uses an outer coding agent to build learned skills and visual localizers for fine manipulation.",
+        "credit": "Zekai Li et al., Harness², Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.41846",
+        "https://arxiv.org/html/2611.41846v2",
+        "https://arxiv.org/html/2611.41846v2#S3.F2",
+        "https://galaxygeneralrobotics.github.io/Harness-2/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "ra-rt",
+      "title": "RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling",
+      "date": "2026-11-30",
+      "date_source": "https://arxiv.org/abs/2611.40946",
+      "date_evidence": "Submission history From: Wanpeng Zhang [ view email ] [v1] Mon, 30 Nov 2026 11:29:21 UTC (2,738 KB)",
+      "authors": [
+        "Chi Zhang",
+        "Shumin Meng",
+        "Yingge Xie",
+        "Xiao Long",
+        "Zhaoxi Chen",
+        "Wanpeng Zhang",
+        "Sipeng Zheng",
+        "Zongqing Lu"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Learns a compact planner from paused student rollouts and teacher corrections, then refines it on successful multi-skill executions. The trained planner schedules skills asynchronously so reasoning can overlap robot motion.",
+      "loop": "Student rollout states → off-clock time-aligned teacher labels → DAgger planner updates → successful-rollout refinement and deployment.",
+      "setting": "LIBERO variants under wall-clock budgets and four physical single/dual-arm setups.",
+      "evidence": "The inclusion is based on persistent planner-weight updates from student execution, not asynchronous scheduling alone. Teacher labeling pauses the student and does not consume deployment time. Physical transfer is without real-robot fine-tuning. Project links point only to broad author GitHub/HF organizations; no method-specific released code or checkpoints are assumed.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.40946",
+        "project": "https://research.beingbeyond.com/ra-rt"
+      },
+      "figure": {
+        "path": "assets/papers/ra-rt.png",
+        "source": "https://arxiv.org/html/2611.40946v1#S3.F2",
+        "original_url": "https://arxiv.org/html/2611.40946v1/method_learning_v8_avg80.png",
+        "sha256": "33cb83d43a50f72528bf349715d869aa1032f5b1ea2a0e3cab8447fa3a6e3ad4",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "RA-RT Figure 2: Learns a compact planner from paused student rollouts and teacher corrections, then refines it on successful multi-skill executions.",
+        "credit": "Chi Zhang et al., RA-RT, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.40946",
+        "https://arxiv.org/html/2611.40946v1",
+        "https://arxiv.org/html/2611.40946v1#S3.F2",
+        "https://research.beingbeyond.com/ra-rt"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "caap",
+      "title": "CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation",
+      "date": "2026-11-30",
+      "date_source": "https://arxiv.org/abs/2611.40563",
+      "date_evidence": "Submission history From: Qichen Tan [ view email ] [v1] Mon, 30 Nov 2026 06:45:11 UTC (2,229 KB)",
+      "authors": [
+        "Pianran Huang",
+        "Ziyi Liu",
+        "Zhaoxin Luo",
+        "Qichen Tan",
+        "Jiajie Xu",
+        "He Huang",
+        "Min Zhang",
+        "Zhijun Li"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Keeps scene and program state when execution needs intervention. Between trials, LoreCraft converts aligned successes and failures into reusable lessons and executable tools for the next attempt.",
+      "loop": "Aligned code/action/visual records → identify useful successes and failures → update Lore lessons and Craft tools → reuse in subsequent trials.",
+      "setting": "LIBERO-PRO cold-start adaptation and physical bimanual mobile manipulation.",
+      "evidence": "Heritable Handoff is within-trial recovery; LoreCraft supplies the persistent across-trial improvement. The reported 73.1% follows 15 online adaptation trials per task and validation-based program selection, distinct from 53.9% zero-shot. Comparisons use their stated models and rollout budgets. The linked method repository returned 404; no Code button is displayed.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.40563",
+        "project": "https://hollow2003.github.io/CaAP-ProjectPage/"
+      },
+      "figure": {
+        "path": "assets/papers/caap.png",
+        "source": "https://arxiv.org/html/2611.40563v1#S2.F2",
+        "original_url": "https://arxiv.org/html/2611.40563v1/fig_method.png",
+        "sha256": "6fa708a7c9249fc96c1aeb5f6636915e3429505a8b8dfc5ceed8d0ae51812a76",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "CaAP Figure 2: Keeps scene and program state when execution needs intervention.",
+        "credit": "Pianran Huang et al., CaAP, Figure 2.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.40563",
+        "https://arxiv.org/html/2611.40563v1",
+        "https://arxiv.org/html/2611.40563v1#S2.F2",
+        "https://hollow2003.github.io/CaAP-ProjectPage/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "hardware-rsi",
+      "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
+      "date": "2026-11-29",
+      "date_source": "https://arxiv.org/abs/2611.39816",
+      "date_evidence": "Submission history From: Yida Yang [ view email ] [v1] Sun, 29 Nov 2026 16:08:40 UTC (5,765 KB)",
+      "authors": [
+        "Yida Yang",
+        "Ao Zhou",
+        "Wei He",
+        "Guang Chen"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Uses manipulation failures to redesign the robot’s mechanisms and sensor placement, alongside retained control code and notes. Revised designs are tested in later attempts and reused across related tasks.",
+      "loop": "Physical execution limitations → propose mechanism/sensor changes and control revisions → assembly checks and trials → retain the design and software for later attempts.",
+      "setting": "HardwareRSI-Bench simulation and a real gripper-sleeve box-lifting demonstration.",
+      "evidence": "The paper explicitly retains control scripts, skills, notes and context while changing hardware. Within 30 attempts, 33/36 simulated tasks are solved, including 30 after redesign; this is a task-with-budget result, not episode success. One shared design solves all tasks in three of four tested families. The physical sleeve demonstration does not imply autonomous physical fabrication or assembly.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39816"
+      },
+      "figure": {
+        "path": "assets/papers/hardware-rsi.png",
+        "source": "https://arxiv.org/html/2611.39816v1#S1.F2",
+        "original_url": "https://arxiv.org/html/2611.39816v1/fig2_5p.png",
+        "sha256": "5fef6770ff9e1bfebbc310b60fe66c116ef865f58630f05907a3c7f58d5fe9c3",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "HardwareRSI Figure 2: Uses manipulation failures to redesign the robot’s mechanisms and sensor placement, alongside retained control code and notes.",
+        "credit": "Yida Yang et al., HardwareRSI, Figure 2.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.39816",
+        "https://arxiv.org/html/2611.39816v1",
+        "https://arxiv.org/html/2611.39816v1#S1.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "embodiedbrain",
+      "title": "EmbodiedBrain: 3D Visual Harness for Embodied Agents",
+      "date": "2026-11-29",
+      "date_source": "https://arxiv.org/abs/2611.39655",
+      "date_evidence": "Submission history From: Haokai Zhang [ view email ] [v1] Sun, 29 Nov 2026 13:18:27 UTC (43,284 KB)",
+      "authors": [
+        "Xinze Du",
+        "Haokai Zhang",
+        "Chi Zhang",
+        "Yunze Zhang",
+        "Zichong Shi",
+        "Linhao Zhong",
+        "Kaijun Wang",
+        "Changtao Miao",
+        "Chenchen Jing",
+        "Yuhang Ding",
+        "Liyang Li",
+        "Muzhi Zhu",
+        "Zhiyue Zhao",
+        "Zongze Du",
+        "Hao Zhong",
+        "Yuling Xi",
+        "Hao Chen",
+        "Chunhua Shen"
+      ],
+      "category": "Navigation",
+      "summary": "Maintains a visualized spatial memory bank that the model can edit while acting. Scene geometry and accumulated scene knowledge persist across goals, while task-local records reset for the next task.",
+      "loop": "Explore and execute goals → update model-managed spatial/evidence memory → preserve scene memory and geometric map across tasks → reuse on later goals.",
+      "setting": "Navigation, lifelong goals, embodied QA/interaction and a Unitree G1 physical long-horizon task.",
+      "evidence": "Figure 3 explicitly separates reset task-local records from scene memory/maps retained for a new task in the same scene. This bounded scene-memory reuse is the inclusion mechanism, not model-weight or harness-code evolution. Different benchmark results do not establish general recursive gain. Code is announced but not released; template-site dependencies are not shown as method code.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39655",
+        "project": "https://aim-uofa.github.io/EmbodiedBrain/"
+      },
+      "figure": {
+        "path": "assets/papers/embodiedbrain.png",
+        "source": "https://arxiv.org/html/2611.39655v1#S2.F3",
+        "original_url": "https://arxiv.org/html/2611.39655v1/overview.png",
+        "sha256": "b262326243d08f8486829ce27ac2a6611a4c6571e2866c4836ef0704251d67ac",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "EmbodiedBrain Figure 3: Maintains a visualized spatial memory bank that the model can edit while acting.",
+        "credit": "Xinze Du et al., EmbodiedBrain, Figure 3.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.39655",
+        "https://arxiv.org/html/2611.39655v1",
+        "https://arxiv.org/html/2611.39655v1#S2.F3",
+        "https://aim-uofa.github.io/EmbodiedBrain/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "grounded-rsi",
+      "title": "Grounded Recursive Self-Improvement of Robot Agents",
+      "date": "2026-11-29",
+      "date_source": "https://arxiv.org/abs/2611.39595",
+      "date_evidence": "Submission history From: Zhanjiang Yang [ view email ] [v1] Sun, 29 Nov 2026 12:03:53 UTC (2,487 KB) [v2] Wed, 2 Dec 2026 03:11:38 UTC (2,493 KB)",
+      "authors": [
+        "Zhanjiang Yang",
+        "Xinan Xu"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Rewrites a frozen robot agent’s text harness using facts grounded in its own measurements. Static checks and paired validation decide which revisions are kept before testing transfer to unseen task families.",
+      "loop": "Measured robot trials → propose harness rewrites → static grounding gate and paired validation → retain accepted revisions for held-out task-family evaluation.",
+      "setting": "Simulated six-axis arm with nine tools and controlled request budgets.",
+      "evidence": "The paper reports L3 cross-family improvement of 18–42 additional successes out of 99 held-out episodes. One promoted meta-level rewrite does not resolve a repeated-run advantage, and safe recursive L5 gain is not shown. Improved harnesses caused previously unseen table contact from an unreported finger component. v2 is used for the figure; the method repository returned 404 and is not exposed as released Code.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39595"
+      },
+      "figure": {
+        "path": "assets/papers/grounded-rsi.png",
+        "source": "https://arxiv.org/html/2611.39595v2#S1.F2",
+        "original_url": "https://arxiv.org/html/2611.39595v2/system.png",
+        "sha256": "e67e8764b0f3a5a992df587f89a54bda3dba1c9b84da168a2bf1491e3d301372",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "Grounded RSI Figure 2: Rewrites a frozen robot agent’s text harness using facts grounded in its own measurements.",
+        "credit": "Zhanjiang Yang et al., Grounded RSI, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.39595",
+        "https://arxiv.org/html/2611.39595v2",
+        "https://arxiv.org/html/2611.39595v2#S1.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "demo2skill",
+      "title": "Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation",
+      "date": "2026-11-29",
+      "date_source": "https://arxiv.org/abs/2611.39453",
+      "date_evidence": "Submission history From: Zijian Xiao [ view email ] [v1] Sun, 29 Nov 2026 08:36:56 UTC (16,808 KB)",
+      "authors": [
+        "Zijian Xiao",
+        "Jinkun Hao",
+        "Yibin Liu",
+        "Zipeng Ye",
+        "Zilin Zhou",
+        "Zihan Gao",
+        "Yuchen Xie",
+        "Ran Yi"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Reconstructs an interactive simulation from a human demonstration and repairs geometry, dynamics and robot motion through simulated tests. Verified programs become reusable dexterous skills and training trajectories for downstream policies.",
+      "loop": "Demonstration → editable scene/program → multi-view and physical-contact tests → retain corrected modeling procedures and verified skills → train policies/reuse skills.",
+      "setting": "Egocentric human videos, MuJoCo verification, dexterous physical transfer and downstream policy learning.",
+      "evidence": "The paper explicitly retains verified modeling procedures and programs, adapts them across geometry and uses successful rollouts for policy training. Demonstrations provide priors, so this is not zero-demonstration learning. The official repository is README/assets with code/resources coming soon; no Code badge is displayed.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39453",
+        "project": "https://orangerangeangenge.github.io/Demo2Skill/"
+      },
+      "figure": {
+        "path": "assets/papers/demo2skill.png",
+        "source": "https://arxiv.org/html/2611.39453v1#S0.F1",
+        "original_url": "https://arxiv.org/html/2611.39453v1/demo2skill-teaser.png",
+        "sha256": "8123c2a0bdf1d8d04463452aa9eb8b6f4c3acdf1a4f83d9c3dc5a99ad310da3f",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "Demo2Skill Figure 1: Reconstructs an interactive simulation from a human demonstration and repairs geometry, dynamics and robot motion through simulated tests.",
+        "credit": "Zijian Xiao et al., Demo2Skill, Figure 1.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.39453",
+        "https://arxiv.org/html/2611.39453v1",
+        "https://arxiv.org/html/2611.39453v1#S0.F1",
+        "https://orangerangeangenge.github.io/Demo2Skill/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "atlas",
+      "title": "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
+      "date": "2026-11-29",
+      "date_source": "https://arxiv.org/abs/2611.39194",
+      "date_evidence": "Submission history From: Junli Ren [ view email ] [v1] Sun, 29 Nov 2026 00:55:22 UTC (11,092 KB)",
+      "authors": [
+        "Junli Ren",
+        "Kaixiang Yao",
+        "Junfeng Long",
+        "Tao Huang",
+        "Huayi Wang",
+        "Yuxiao Chen",
+        "Wenhao Ding",
+        "Yan Wang",
+        "Wenjie Luo",
+        "Boris Ivanovic",
+        "Ping Luo",
+        "Masayoshi Tomizuka",
+        "Pieter Abbeel",
+        "Marco Pavone",
+        "Yuxin Chen",
+        "Ran Tian"
+      ],
+      "category": "Policy & skill learning",
+      "summary": "Adapts humanoid motion from one human video using learned corrections from robot execution. A slower agent also revises scene grounding and outcome checks, retaining experience across episodes within a task session.",
+      "loop": "Robot tracking outcomes → update task-step dynamics and corrections; saved camera failures → revise grounding/check text → retain session experience for later attempts.",
+      "setting": "Whole-body humanoid loco-manipulation in simulation and on physical robots, with frozen pretrained agent/tracker.",
+      "evidence": "The paper defines sessions that retain experience across episodes. Online model-based RL updates a task-step/session-specific dynamics model; the pretrained VLM, VLA and WAM remain frozen. Slow-system tests include held-later-frame perception checks and simulation runs. The learned model does not yet scale across tasks; success on selected tasks is not general cross-task RSI. Referenced tracker weights are a dependency, not an ATLAS-trained model release.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39194",
+        "project": "https://atlas-humanoid.github.io/"
+      },
+      "figure": {
+        "path": "assets/papers/atlas.png",
+        "source": "https://arxiv.org/html/2611.39194v1#S2.F3",
+        "original_url": "https://arxiv.org/html/2611.39194v1/atlas_method.png",
+        "sha256": "73b988efd0b232105a0b0d76184fd88460d0558cbf6fe4e60984358e1b186b39",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "ATLAS Figure 3: Adapts humanoid motion from one human video using learned corrections from robot execution.",
+        "credit": "Junli Ren et al., ATLAS, Figure 3.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.39194",
+        "https://arxiv.org/html/2611.39194v1",
+        "https://arxiv.org/html/2611.39194v1#S2.F3",
+        "https://atlas-humanoid.github.io/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
     },
     {
       "id": "roboagentlab",
@@ -177,6 +1133,221 @@
           }
         ],
         "note": "Actual robotics extensions, services, memory/replay mechanisms and tests are present; the repository is not just a project site. Runtime and simulation experiments were not independently reproduced. No separately verified trained model checkpoint is displayed."
+      }
+    },
+    {
+      "id": "rally",
+      "title": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play",
+      "date": "2026-11-27",
+      "date_source": "https://arxiv.org/abs/2611.37676",
+      "date_evidence": "Submission history From: Kelvin Li [ view email ] [v1] Fri, 27 Nov 2026 16:10:02 UTC (29,834 KB)",
+      "authors": [
+        "Hanjun Yoo",
+        "Kelvin Li",
+        "Kian Hosseinkhani",
+        "Kaito Suzuki",
+        "Youngwoon Lee",
+        "Ke Li",
+        "Trevor Darrell",
+        "Roei Herzig"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Pairs a robot coding agent with another agent that proposes adversarial scenes or related tasks. Rollout failures refine a shared code policy, which is then frozen for deployment and transfer.",
+      "loop": "Propose task-preserving scene variations or related tasks → execute the current code policy → revise using failures → retain one policy across cycles and freeze it for evaluation.",
+      "setting": "LIBERO refinement, Pro/Plus/MAX robustness, cross-task transfer and real Franka tests.",
+      "evidence": "Adversarial and collaborative settings evaluate different benefits. The paper reports cross-task success 11.7% to 62.8% and 92.5% over the stated real-robot trials; these are author experiments, not RoboDojo ranks. Policies are refined in simulation and then deployed frozen. The original overview is rendered from the canonical PDF because its vector figure is not present as a standalone HTML image.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.37676",
+        "project": "https://rally-robot.github.io/"
+      },
+      "figure": {
+        "path": "assets/papers/rally.png",
+        "source": "https://arxiv.org/pdf/2611.37676v1#page=1",
+        "original_url": "https://arxiv.org/pdf/2611.37676v1#page=1",
+        "sha256": "a1cb65a0ec53e18502e097c6c33d231e5b3ddac11ea4b9ff9be6a30ebb6fcc90",
+        "extraction": "Rendered only Figure 1 from the original arXiv v1 PDF page 1 at 216 dpi, rectangle (62, 187, 552, 431) PDF points. No redrawing or content changes.",
+        "alt": "RALLY Figure 1: Pairs a robot coding agent with another agent that proposes adversarial scenes or related tasks.",
+        "credit": "Hanjun Yoo et al., RALLY, Figure 1.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.37676",
+        "https://arxiv.org/html/2611.37676v1",
+        "https://arxiv.org/pdf/2611.37676v1#page=1",
+        "https://rally-robot.github.io/"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "pcw",
+      "title": "Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents",
+      "date": "2026-11-27",
+      "date_source": "https://arxiv.org/abs/2611.36808",
+      "date_evidence": "Submission history From: Ge Wang [ view email ] [v1] Fri, 27 Nov 2026 02:29:54 UTC (1,751 KB)",
+      "authors": [
+        "Ge Wang",
+        "Zhixin Mai",
+        "Zheng Sun",
+        "Mingkai Jia",
+        "Ziyue Zhu",
+        "Zhen Li"
+      ],
+      "category": "Code & harness evolution",
+      "summary": "Makes a robot coding agent write an executable world model before its skill. Development rollouts improve both programs, while injected faults certify which predictions may trigger recovery during deployment.",
+      "loop": "Write code-world and skill → execute development rollouts and injected faults → revise programs and certify predictions → freeze/reuse the resulting skill.",
+      "setting": "LIBERO-Pro, Robosuite and BEHAVIOR-1K, including controlled disturbances.",
+      "evidence": "The self-improvement variant updates a development-time program/world representation, distinct from deployment rollback. Reported 89.4% covers 80 LIBERO-Pro tasks with Qwen3.8-Flash; without self-improvement, PCW is 78.2%. These are paper benchmark experiments. Predictions are generated by the same agent as the skill, so certification on injected faults is necessary and not an independent universally valid verifier.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.36808"
+      },
+      "figure": {
+        "path": "assets/papers/pcw.png",
+        "source": "https://arxiv.org/html/2611.36808v1#S2.F2",
+        "original_url": "https://arxiv.org/html/2611.36808v1/fig_method_v10.png",
+        "sha256": "6b3b9d2a627fdf421d581ada784289aa31f854f803402767aafe11aff3673f85",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "Predictive Code World Figure 2: Makes a robot coding agent write an executable world model before its skill.",
+        "credit": "Ge Wang et al., Predictive Code World, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.36808",
+        "https://arxiv.org/html/2611.36808v1",
+        "https://arxiv.org/html/2611.36808v1#S2.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "robomite",
+      "title": "RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies",
+      "date": "2026-11-27",
+      "date_source": "https://arxiv.org/abs/2611.37041",
+      "date_evidence": "Submission history From: Shilin Ma [ view email ] [v1] Fri, 27 Nov 2026 08:05:25 UTC (2,459 KB)",
+      "authors": [
+        "Shilin Ma",
+        "Mu Lin",
+        "Chubin Zhang",
+        "Deyi Zhu",
+        "Geyi Fan",
+        "Jingqi Tian",
+        "Changyuan Wang",
+        "Xulong Bai",
+        "Xuantang Xiong",
+        "Yansong Tang"
+      ],
+      "category": "Evaluation",
+      "summary": "Tests whether experience from earlier manipulation tasks helps with later tasks whose instructions arrive sequentially. Its baselines include reusable skills evolved offline from execution feedback and frozen before evaluation.",
+      "loop": "Training executions → revise reusable CaP-RSI skills → freeze implementations → assess retained history and knowledge across successive tasks.",
+      "setting": "17 multi-turn MuJoCo manipulation suites with four dependency types and a 1,700-demonstration dataset.",
+      "evidence": "The explicit CaP-RSI baseline refines grasping, placing and articulation skills with training execution feedback, then freezes them for evaluation. Scene history additionally crosses task boundaries, with future instructions withheld. The privileged baseline changes object localization, not skill learning; its 21.1-point gain must not be attributed to RSI. No actual corresponding dataset/code release was linked by the canonical paper.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.37041"
+      },
+      "figure": {
+        "path": "assets/papers/robomite.png",
+        "source": "https://arxiv.org/html/2611.37041v1#S3.F2",
+        "original_url": "https://arxiv.org/html/2611.37041v1/_data.png",
+        "sha256": "eca5deaf1b8ff49dfb58c83200375cccc377118fb6c974c32425ed77befeec91",
+        "extraction": "Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes.",
+        "alt": "RoboMite Figure 2: Tests whether experience from earlier manipulation tasks helps with later tasks whose instructions arrive sequentially.",
+        "credit": "Shilin Ma et al., RoboMite, Figure 2.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.37041",
+        "https://arxiv.org/html/2611.37041v1",
+        "https://arxiv.org/html/2611.37041v1#S3.F2"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "leaf",
+      "title": "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?",
+      "date": "2026-11-26",
+      "date_source": "https://arxiv.org/abs/2611.36670",
+      "date_evidence": "Submission history From: Yuxiang Xie [ view email ] [v1] Thu, 26 Nov 2026 21:48:33 UTC (14,124 KB)",
+      "authors": [
+        "Yuxiang Xie",
+        "Chenyu Zhang",
+        "Ho-Jui Fang",
+        "Enqiao Lu",
+        "Yu-Chiao Huang",
+        "Xuanting Ding",
+        "Jiaxin Fang",
+        "Junqi Jing",
+        "Pingyue Sheng",
+        "Weikang Wan",
+        "Yuxiang Gao",
+        "Mengdi Xu"
+      ],
+      "category": "Evaluation",
+      "summary": "Separates learning from a robot’s failures from success gained by simply trying again. Controlled traps and memory-free retries test whether retained experience improves diagnosis and recovery across attempts.",
+      "loop": "Attempt and observe a designed failure → retain history/reflection across reset attempts → compare with memory-free retry controls → measure diagnosis and recovery.",
+      "setting": "40 simulated manipulation tasks, interchangeable robot/agent harnesses and public labeled replay data.",
+      "evidence": "The evaluation explicitly distinguishes clean success, within-attempt repair and across-attempt recovery. Retaining history beats memory-free retries, but diagnosis remains a bottleneck; success-only VLA/WAM fine-tuning shows limited recovery. The replay release contains 3,303 trajectories and 6,451,686 control steps with two cameras; steps are not counted once per camera. Code inside the dataset supports export/replay and is not assumed to be the complete benchmark/runtime release.",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.36670",
+        "project": "https://peter-cuhk.github.io/LEAF/",
+        "data": "https://huggingface.co/datasets/COCOMatrix/LEAF-Bench"
+      },
+      "figure": {
+        "path": "assets/papers/leaf.png",
+        "source": "https://arxiv.org/pdf/2611.36670v1#page=2",
+        "original_url": "https://arxiv.org/pdf/2611.36670v1#page=2",
+        "sha256": "109222475dfb36254b56fbaf116c4a1f2f0aaf2493c3bad54b9a1a977655d20d",
+        "extraction": "Rendered only Figure 1 from the original arXiv v1 PDF page 2 at 216 dpi, rectangle (77, 69, 535, 347) PDF points. No redrawing or content changes.",
+        "alt": "LEAF Figure 1: Separates learning from a robot’s failures from success gained by simply trying again.",
+        "credit": "Yuxiang Xie et al., LEAF, Figure 1.",
+        "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "license_note": "Original paper-figure license; code, model and data licenses are separate. The catalogue MIT license does not relicense the figure."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2611.36670",
+        "https://arxiv.org/html/2611.36670v1",
+        "https://arxiv.org/pdf/2611.36670v1#page=2",
+        "https://peter-cuhk.github.io/LEAF/",
+        "https://huggingface.co/datasets/COCOMatrix/LEAF-Bench"
+      ],
+      "source_catalogue": "Awesome-Robot-Use-Agent commit 8d546ba38000e69a04e83632a053fd8c7089cde8; independently checked against the canonical paper and author resources.",
+      "checked_at": "2026-12-04",
+      "resource_releases": {
+        "huggingface": [
+          {
+            "id": "COCOMatrix/LEAF-Bench",
+            "revision": "d55901344b5a2db993d6d58de405b67915df2b7f",
+            "license": "cc-by-4.0",
+            "actual_files": 99,
+            "sample_files": [
+              {
+                "path": "data/chunk-000/file-000.parquet",
+                "bytes": 95046289,
+                "sha256": "adb32981c840aeb03a44997f2ec9e5e03d78a25e7ade1bdfbfb55a7924a8ce5b"
+              },
+              {
+                "path": "data/chunk-000/file-001.parquet",
+                "bytes": 40253523,
+                "sha256": "ac56133f37e059b7065535cf4c79fd52b48f4be61fee4f1b1c0da02cc09cfd6d"
+              },
+              {
+                "path": "data/chunk-000/file-002.parquet",
+                "bytes": 70443645,
+                "sha256": "e81e1a1095ebc77d45d0bc674200edb3600b7fa55cb4214c7e48257359bd2b36"
+              },
+              {
+                "path": "data/chunk-000/file-003.parquet",
+                "bytes": 23227273,
+                "sha256": "afe65415e1c7c69fc93a4543e1558741af462294808067738c4e282f629b1c97"
+              }
+            ],
+            "verification": "Actual public file metadata and author card verified. Data headers sampled for corresponding datasets; large weights/data were not downloaded in full, and robot experiments were not reproduced."
+          }
+        ]
       }
     },
     {
@@ -390,7 +1561,7 @@
       "evidence": "Skill promotion requires observed success and an independent reproduction; failed attempts do not write reusable skills. Held-out gains are author-reported and have not been independently reproduced.",
       "links": {
         "paper": "https://arxiv.org/abs/2611.33560",
-        "project": "https://wenfangsun.cn/Skeptic/",
+        "project": "https://wenfangsun.com/Skeptic/",
         "code": "https://github.com/lmsdss/Skeptic"
       },
       "figure": {
@@ -406,10 +1577,22 @@
         "https://arxiv.org/abs/2611.33560",
         "https://arxiv.org/html/2611.33560v1",
         "https://wenfangsun.cn/Skeptic/",
-        "https://github.com/lmsdss/Skeptic"
+        "https://github.com/lmsdss/Skeptic",
+        "https://wenfangsun.com/Skeptic/",
+        "https://github.com/lmsdss/Skeptic/commit/06346b9e33c47696f840e12d53356a7babb672fd"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 39321e6c8f7bbf71cbc295c511bb345775f675ae; independently checked against the canonical paper and author resources.",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-12-04",
+      "related_releases": [
+        {
+          "date": "2026-12-03",
+          "name": "Canonical project domain migration",
+          "source": "https://github.com/lmsdss/Skeptic/commit/06346b9e33c47696f840e12d53356a7babb672fd",
+          "previous_project": "https://wenfangsun.cn/Skeptic/",
+          "project": "https://wenfangsun.com/Skeptic/",
+          "note": "Author README moves project and video links from wenfangsun.cn to wenfangsun.com; current author page verified. Original figure credit and paper dates are unchanged."
+        }
+      ]
     },
     {
       "id": "demofoundry",
@@ -1619,10 +2802,10 @@
         "Song Han"
       ],
       "category": "Policy & skill learning",
-      "summary": "Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. The release adds PEAR-Fast checkpoints, a length-penalty training recipe and RTX PRO 6000 deployment support.",
+      "summary": "Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. PEAR-Fast checkpoints have been withdrawn for retraining; the training recipes remain available.",
       "loop": "Sample multi-round robot rollouts → assign terminal binary success rewards → compute group-relative advantages and asynchronous policy-gradient updates → retain updated model weights → collect new rollouts; add harder tasks as transferred success supplies a learning signal.",
       "setting": "Qwen3.8-27B trained in LIBERO and on two RoboDojo tasks; zero-shot evaluations include LIBERO perturbations, RoboLab-120 and a physical dual-arm YAM.",
-      "evidence": "Section 3.2 explicitly updates model parameters from simulated execution rewards using GRPO-style advantages and score-centering correction. This is persistent policy improvement during training, not a claim of autonomous weight updates on the deployed robot. Author-reported LIBERO success rises from 1.6% to 74.4%; the final model succeeds in 18/30 physical YAM trials (12/20 pickup, 6/10 alignment) versus 0/30 for the base model. The real-world sample is small. Paper RoboDojo results cover only general pickup and align blocks (71.2% and 78.8% success after training); these are not an official full-track leaderboard rank, Score or success rate. Simulator and model logos in Figure 1 illustrate the infrastructure; the reported training uses LIBERO and RoboDojo, not every pictured environment/model.",
+      "evidence": "Section 3.2 explicitly updates model parameters from simulated execution rewards using GRPO-style advantages and score-centering correction. This is persistent policy improvement during training, not a claim of autonomous weight updates on the deployed robot. Author-reported LIBERO success rises from 1.6% to 74.4%; the final model succeeds in 18/30 physical YAM trials (12/20 pickup, 6/10 alignment) versus 0/30 for the base model. The real-world sample is small. Paper RoboDojo results cover only general pickup and align blocks (71.2% and 78.8% success after training); these are not an official full-track leaderboard rank, Score or success rate. Simulator and model logos in Figure 1 illustrate the infrastructure; the reported training uses LIBERO and RoboDojo, not every pictured environment/model. PEAR-Fast and Fast-NVFP4 were explicitly withdrawn for retraining on December 3. Historical verified checkpoint hashes and old claims are retained as release history, not currently available weights.",
       "links": {
         "paper": "https://arxiv.org/abs/2611.18562",
         "code": "https://github.com/mit-han-lab/pear",
@@ -1656,10 +2839,11 @@
         "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-Fast-NVFP4",
         "https://github.com/mit-han-lab/pear/commit/3ccb4fb0e94007cff1ecb14ee0ca226456e1f075",
         "https://github.com/mit-han-lab/pear/commit/c17176df31f59b59044470c9e566ce417432a7d5",
-        "https://github.com/mit-han-lab/pear/commit/b8dbee647068c3e5bfec389e7236d0b29174e6ef"
+        "https://github.com/mit-han-lab/pear/commit/b8dbee647068c3e5bfec389e7236d0b29174e6ef",
+        "https://github.com/mit-han-lab/pear/commit/88675f7f3bea834d474fe33d41bb294b1798a1bc"
       ],
       "source_catalogue": "Awesome-Robot-Use-Agent commit 8d83da39f75dc6c7669fade870f345e17e69b422; verified against original report and actual code/weights.",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-04",
       "resource_releases": {
         "code_commit": "f32aa1f7c2ec9c3f45630cc9f8541b3201e8e087",
         "code_date": "2026-11-13",
@@ -1766,7 +2950,17 @@
           "loop": "Continue stage-3 robot-use RL; shape each success reward by max(1, L/L_min)^(-c), favoring shorter successful responses. Mixed outcome groups use GRPO normalization; all-success groups differing only in length are centered rather than normalized.",
           "date_note": "The GitHub integration and HF repository creation timestamps are December 1. The README news uses a coarse 2026/11 tag; that tag is not treated as a precise release date or a new paper date.",
           "note": "Both Fast and Fast-NVFP4 contain actual checkpoints and Apache-2.0 LICENSE files. Their indexes declare 55,634,921,920 and 21,072,029,288 tensor bytes, respectively; shard file sizes additionally include headers. The model collection lists both. No README model cards were present, so the author code documentation supplies usage information. The author reports roughly 60% shorter chains of thought without an accuracy loss, but no independently reproduced or new official RoboDojo result is established here.",
-          "throughput_note": "The latest author README reports Fast-NVFP4 decoding at 1,190 tokens/s on one GB300 and 402 tokens/s on one RTX 5090 using DFlash2 and megakernels. These are decode-only measurements, not complete inference-turn frequencies or robot control Hz. The December 1 documentation correction explicitly removes previously inferred Hz claims. RTX PRO 6000 support is verified in the server recipe with bf16 or FP8 KV-cache options; hardware throughput and robot execution were not reproduced."
+          "throughput_note": "The latest author README reports Fast-NVFP4 decoding at 1,190 tokens/s on one GB300 and 402 tokens/s on one RTX 5090 using DFlash2 and megakernels. These are decode-only measurements, not complete inference-turn frequencies or robot control Hz. The December 1 documentation correction explicitly removes previously inferred Hz claims. RTX PRO 6000 support is verified in the server recipe with bf16 or FP8 KV-cache options; hardware throughput and robot execution were not reproduced.",
+          "status": "withdrawn",
+          "withdrawn_at": "2026-12-03",
+          "status_source": "https://github.com/mit-han-lab/pear/commit/88675f7f3bea834d474fe33d41bb294b1798a1bc",
+          "status_note": "Historical December 1 artifact checks remain recorded; the author subsequently withdrew both Fast variants for retraining. Their previous performance and throughput claims are not claims about a currently available release."
+        },
+        {
+          "date": "2026-12-03",
+          "name": "PEAR-Fast checkpoint withdrawal for retraining",
+          "source": "https://github.com/mit-han-lab/pear/commit/88675f7f3bea834d474fe33d41bb294b1798a1bc",
+          "note": "The author commit explicitly withdraws Fast and Fast-NVFP4 and removes their news announcement; length-penalty recipes remain. Both HF model metadata requests return 401 on December 4. This combination supports the withdrawal state, rather than inferring withdrawal from an access error alone. Original PEAR/DFlash2 and the model collection are distinct releases and remain linked."
         }
       ],
       "updated": "2026-11-20",
@@ -3560,10 +4754,10 @@
     {
       "id": "sensenova-roborsi",
       "category": "Evaluation",
-      "summary": "Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp.",
+      "summary": "Studies how training-set experience becomes frozen knowledge packages for robot control. Related releases now include 27B and 9B policies, model–harness co-evolution tools and GGUF weights.",
       "loop": "Inspect training demonstrations or explore training scenes → retain guidance, code and recovery knowledge → freeze a hashed read-only package → start each test episode in a fresh session → evaluate standard and extended execution budgets.",
       "setting": "12 embodied benchmarks, harness ablations and demonstrations on eight physical platforms.",
-      "evidence": "The original report and linked SenseNova-RoboRSI code specify persistent knowledge packages, with fixed weights and no information written back across test episodes. Task-specific ICL coverage and up to 10x step budgets limit comparison to standard-budget baselines. Its paper/repository all-five-category RoboDojo 60.08 Score/54.17% success is distinct from the current official w/o-Open snapshot. The separate RoboRSI-27B model release has an author guide and weights, now with a November 27 technical article describing model–harness co-evolution; the original empirical paper remains a distinct publication. Its author-reported Score 34.7 uses seed 0/layout 0 and a general-purpose harness, not the official board entry for SenseNova-RoboRSI. v3 explicitly identifies the official entry as ICL plus closed-loop VLA control and adaptive action chunking, with Score 57.10 and success 49.17%; its Figure 7 red marker is a leaderboard measurement, distinct from other category-averaged paper experiments. Human-written grasp guidance and a reusable robot profile are reported for physical platforms, but slow deliberation, protective stops and thermal limits prevent inference of real-time reliable control.",
+      "evidence": "The original report and linked SenseNova-RoboRSI code specify persistent knowledge packages, with fixed weights and no information written back across test episodes. Task-specific ICL coverage and up to 10x step budgets limit comparison to standard-budget baselines. Its paper/repository all-five-category RoboDojo 60.08 Score/54.17% success is distinct from the current official w/o-Open snapshot. The separate RoboRSI-27B model release has an author guide and weights, now with a November 27 technical article describing model–harness co-evolution; the original empirical paper remains a distinct publication. Its author-reported Score 34.7 uses seed 0/layout 0 and a general-purpose harness, not the official board entry for SenseNova-RoboRSI. v3 explicitly identifies the official entry as ICL plus closed-loop VLA control and adaptive action chunking, with Score 57.10 and success 49.17%; its Figure 7 red marker is a leaderboard measurement, distinct from other category-averaged paper experiments. Human-written grasp guidance and a reusable robot profile are reported for physical platforms, but slow deliberation, protective stops and thermal limits prevent inference of real-time reliable control. A separate 9B release is author-reported at Score 27.97 in seed-0/layout-0 evaluation; it does not replace the canonical paper or the official 57.10/49.17% system.",
       "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
       "date": "2026-10-15",
       "date_source": "https://arxiv.org/abs/2610.22471",
@@ -3667,10 +4861,14 @@
         "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF",
         "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B-GGUF/blob/c0ec222ff7b31a569a04452d5662a4a883b76d9a/README.md",
         "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/b2e6dcb569bd986a7c7b2f2d3367ac4ca85d2085",
-        "https://arxiv.org/pdf/2610.22471v3"
+        "https://arxiv.org/pdf/2610.22471v3",
+        "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B",
+        "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF",
+        "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/7300c1f5b5aeef00a0595ac49f4d50e0837f0bc3",
+        "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/d703fea7d7fac320b3996197b436358608d3a931"
       ],
       "source_catalogue": "Official RoboDojo-Sim Agent entry and author report/code; verified via arXiv submission history and frozen-package protocol.",
-      "checked_at": "2026-12-02",
+      "checked_at": "2026-12-04",
       "updated": "2026-11-26",
       "related_releases": [
         {
@@ -3825,6 +5023,79 @@
             "Jing Zuo"
           ],
           "note": "Current canonical arXiv author list verified, including coauthors omitted in the previous catalogue metadata. Original figure credits remain historical source credits; no new experiment is inferred."
+        },
+        {
+          "date": "2026-12-04",
+          "name": "SenseNova-RoboRSI-9B author announcement and verified weights",
+          "source": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/commit/7300c1f5b5aeef00a0595ac49f4d50e0837f0bc3",
+          "models": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B",
+          "checkpoints": [
+            {
+              "id": "sensenova/SenseNova-RoboRSI-9B",
+              "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B",
+              "revision": "b32ff16035c6f84321495c2ad2e0e3287edb3195",
+              "license": "apache-2.0",
+              "files": [
+                {
+                  "path": "model-00001-of-00004.safetensors",
+                  "bytes": 4911674496,
+                  "sha256": "db8433a3228a6ca641ba3ca840d0cb6805060802662054b30ef1345009ca5ff8"
+                },
+                {
+                  "path": "model-00002-of-00004.safetensors",
+                  "bytes": 4954211152,
+                  "sha256": "a5e8cd7785398095e153373aae95cceb27b455a9127aacd27a14dfd9b0d28c49"
+                },
+                {
+                  "path": "model-00003-of-00004.safetensors",
+                  "bytes": 4988356912,
+                  "sha256": "a434f098ab342e51c85b580f721a9e14d9134428b4b3ca8eafe31e61b690bba0"
+                },
+                {
+                  "path": "model-00004-of-00004.safetensors",
+                  "bytes": 3965478424,
+                  "sha256": "69b9078884b527ef22ace903468ed8428bf3e8f1a741378f202b0e4f2ca26795"
+                }
+              ],
+              "verification": "Actual safetensors/GGUF weight files and author cards verified through public metadata; large weights were not downloaded or inference-tested."
+            },
+            {
+              "id": "sensenova/SenseNova-RoboRSI-9B-GGUF",
+              "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF",
+              "revision": "bbae94caeb5560961cb96e067609e14741c9a3c9",
+              "license": "apache-2.0",
+              "files": [
+                {
+                  "path": "SenseNova-RoboRSI-9B-BF16.gguf",
+                  "bytes": 17920694240,
+                  "sha256": "db2fd33c12c7ee90d5b4bf46c0fefe463b7c99ec73b8c64e3e85fd7dd8b65ea1"
+                },
+                {
+                  "path": "SenseNova-RoboRSI-9B-Q4_K_M.gguf",
+                  "bytes": 5681010656,
+                  "sha256": "7d846ec04c514f6bdbb52ce0b2c8fdf14c6b77daef68b3d3aba9590cdc10a975"
+                },
+                {
+                  "path": "SenseNova-RoboRSI-9B-Q5_K_M.gguf",
+                  "bytes": 6494705632,
+                  "sha256": "8385cf9c98b16ea9d0bd669db7c1755835dabc2aea4cdfb30c214c299769a42d"
+                },
+                {
+                  "path": "SenseNova-RoboRSI-9B-Q8_0.gguf",
+                  "bytes": 9527498720,
+                  "sha256": "efb08d98ce1d8973a5f118a8ce33d844710019f791a835bffe9e262ae8395987"
+                },
+                {
+                  "path": "mmproj-SenseNova-RoboRSI-9B-F16.gguf",
+                  "bytes": 918165536,
+                  "sha256": "36c89cb2fe17ba7e62d580ca4f5d702810b2cc82be330673c6246e695ca82c5e"
+                }
+              ],
+              "verification": "Actual safetensors/GGUF weight files and author cards verified through public metadata; large weights were not downloaded or inference-tested."
+            }
+          ],
+          "note": "The author announces 9B on December 4, while HF artifacts were already modified on December 2; neither date changes the original paper first-release date. The 9B card describes repeated teacher-trajectory/harness refinement and model fine-tuning. Author-reported Score 27.97 is evaluated with a general-purpose harness at seed 0/layout 0, without task-specific skills; no success rate or official rank is inferred. It is distinct from the current official SenseNova-RoboRSI entry (Score 57.10, success 49.17%).",
+          "documentation_note": "December 4 commit d703fea7d7fac320b3996197b436358608d3a931 removes GGUF documentation links, but both 9B and 27B GGUF repositories/cards and actual files remain publicly readable at verification. Link removal is not treated as a weight withdrawal. The canonical Models link retains the full-precision 27B release; the current Code README directly links 9B."
         }
       ],
       "revision_note": "v3 explicitly identifies the official SenseNova-RoboRSI submission and expands physical-platform observations and limitations; the canonical first date and original figure attribution are retained."

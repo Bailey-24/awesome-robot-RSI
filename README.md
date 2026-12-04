@@ -6,6 +6,120 @@ Recent papers on robot recursive self-improvement.
 
 ## Papers
 
+### ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation
+
+**First release:** 2026-12-02
+
+![ActiveMoMa Figure 3: Tests candidate recoveries from a student’s own simulator failures, then trains it to retry only when recovery is feasible.](assets/papers/activemoma.png)
+
+*Lin Qian et al., ActiveMoMa, Figure 3. [Figure source](https://arxiv.org/html/2612.03729v1#S3.F3).*
+
+Tests candidate recoveries from a student’s own simulator failures, then trains it to retry only when recovery is feasible. Verified outcomes also teach skill parameters and alternative targets for replanning.
+
+[Paper](https://arxiv.org/abs/2612.03729) · [Code](https://github.com/Gamma-Robot/ActiveMoMa)
+
+[Data](https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data) · [Models](https://huggingface.co/GammaRobotics/ActiveMoMa) · [Project](https://activemoma.github.io/)
+
+### EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents
+
+**First release:** 2026-12-02
+
+![EmbodiEvo Figure 2: Stores reusable experiences as edges in a graph of physical states.](assets/papers/embodievo.png)
+
+*Zhifeng Gu et al., EmbodiEvo, Figure 2. [Figure source](https://arxiv.org/html/2612.03276v1#S2.F2).*
+
+Stores reusable experiences as edges in a graph of physical states. Execution feedback jointly revises experiences and their relationships, so later tasks can compose a more consistent set of skills.
+
+[Paper](https://arxiv.org/abs/2612.03276)
+
+### On-Policy Distillation for Compact VLM Planners in Physical Harnesses
+
+**First release:** 2026-12-02
+
+![On-Policy Distillation Figure 2: Trains a compact VLM planner on states reached by its own robot rollouts, including failures.](assets/papers/opd-physical.png)
+
+*Junhong Li et al., On-Policy Distillation, Figure 2. [Figure source](https://arxiv.org/html/2612.03077v1#S3.F2).*
+
+Trains a compact VLM planner on states reached by its own robot rollouts, including failures. A frozen teacher supervises the recorded observations and response prefixes, while the physical harness stays fixed.
+
+[Paper](https://arxiv.org/abs/2612.03077)
+
+### ReSOAR: Towards Responsive and Self-organizing Agentic Robot Systems
+
+**First release:** 2026-12-02
+
+![ReSOAR Figure 2: Compiles task graphs and reusable steps while fast reflexes handle real-time events.](assets/papers/resoar.png)
+
+*Jan Stiefel et al., ReSOAR, Figure 2. [Figure source](https://arxiv.org/pdf/2612.02952v2#page=2).*
+
+Compiles task graphs and reusable steps while fast reflexes handle real-time events. Physical calibration trials update motion primitives, so later commands reuse measured speed and stopping behavior.
+
+[Paper](https://arxiv.org/abs/2612.02952)
+
+### Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning
+
+**First release:** 2026-12-01
+
+![Neso Figure 3: Uses measured task progress, a staged curriculum and reinforcement learning to train robot-use policies without expert demonstrations.](assets/papers/neso.png)
+
+*Kehan Li et al., Neso, Figure 3. [Figure source](https://arxiv.org/html/2612.02557v1#S2.F3).*
+
+Uses measured task progress, a staged curriculum and reinforcement learning to train robot-use policies without expert demonstrations. Successful rollouts from the larger policy train a smaller model, which then continues learning through interaction.
+
+[Paper](https://arxiv.org/abs/2612.02557) · [Code](https://github.com/molinx-ai/Neso)
+
+[Data](https://huggingface.co/datasets/molinx-ai/neso-distillation-18k) · [Models](https://huggingface.co/collections/molinx-ai/neso) · [Project](https://molinx.com/research/neso/)
+
+### GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots
+
+**First release:** 2026-12-01
+
+![GigaEvo-Robotics Figure 1: Evolves closed-loop robot programs by comparing parent and candidate rollouts on matching scenes.](assets/papers/gigaevo-robotics.png)
+
+*Egor Cherepanov et al., GigaEvo-Robotics, Figure 1. [Figure source](https://arxiv.org/html/2612.02290v1#S0.F1).*
+
+Evolves closed-loop robot programs by comparing parent and candidate rollouts on matching scenes. Search experience becomes a persistent library of executable skills, insights and planners for later tasks.
+
+[Paper](https://arxiv.org/abs/2612.02290)
+
+### KnowinAgent-for-RoboDojo Technical Report
+
+**First release:** 2026-12-01
+
+![KnowinAgent-for-RoboDojo Technical Report, Figure 2: Scored practice → edit task skill → review records across runs and strip scene constants → freeze the revised skill for new scenes.](assets/papers/kard.png)
+
+*Chunyang Zhang et al., KnowinAgent-for-RoboDojo Technical Report, Figure 2. [Figure source](https://arxiv.org/pdf/2612.01893v1#page=4).*
+
+Refines reusable manipulation instructions and Python helpers during scored practice. Cross-run review removes scene-specific constants before the skill is frozen for testing in new layouts.
+
+[Paper](https://arxiv.org/abs/2612.01893)
+
+### SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation
+
+**First release:** 2026-12-01
+
+![SCAR Figure 2: Uses stage contracts and execution traces to identify which manipulation skills or prompts need repair.](assets/papers/scar.png)
+
+*Zhifeng Rao et al., SCAR, Figure 2. [Figure source](https://arxiv.org/html/2612.01225v1#S2.F2).*
+
+Uses stage contracts and execution traces to identify which manipulation skills or prompts need repair. Revised capabilities are retained for bounded retries, while verified stage receipts preserve completed work during replanning.
+
+[Paper](https://arxiv.org/abs/2612.01225)
+
+### TouchMem: Improving Embodied Coding Agents with Tactile Memory
+
+**First release:** 2026-12-01
+
+![TouchMem Figure 2: Turns tactile execution records into reusable, measurement-backed manipulation skills.](assets/papers/touchmem.png)
+
+*Jizhong Li et al., TouchMem, Figure 2. [Figure source](https://arxiv.org/html/2612.01109v1#S3.F2).*
+
+Turns tactile execution records into reusable, measurement-backed manipulation skills. Later episodes retrieve those skills, check them against live contact signals, and revise or remove rules that no longer hold.
+
+[Paper](https://arxiv.org/abs/2612.01109) · [Code](https://github.com/FVL-Repo/TouchMem)
+
+[Project](https://flyingc2004.github.io/TouchMem/)
+
 ### Cléo: From Robot-Use To Robot-Dev Agents
 
 **First release:** 2026-12-01
@@ -17,6 +131,114 @@ Recent papers on robot recursive self-improvement.
 Builds simulations and teacher policies, then trains robot policies that execute in real time. Failures in simulation and real-robot rollouts guide DAgger corrections, simulation revisions and repeated retraining.
 
 [Paper](https://cleo.blog/)
+
+### Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation
+
+**First release:** 2026-11-30
+
+![Harness² Figure 2: Uses an outer coding agent to build learned skills and visual localizers for fine manipulation.](assets/papers/harness2.png)
+
+*Zekai Li et al., Harness², Figure 2. [Figure source](https://arxiv.org/html/2611.41846v2#S3.F2).*
+
+Uses an outer coding agent to build learned skills and visual localizers for fine manipulation. Failures of the deployed harness trigger retraining, program repair, interface changes or a revised division of control.
+
+[Paper](https://arxiv.org/abs/2611.41846)
+
+[Project](https://galaxygeneralrobotics.github.io/Harness-2/)
+
+### RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling
+
+**First release:** 2026-11-30
+
+![RA-RT Figure 2: Learns a compact planner from paused student rollouts and teacher corrections, then refines it on successful multi-skill executions.](assets/papers/ra-rt.png)
+
+*Chi Zhang et al., RA-RT, Figure 2. [Figure source](https://arxiv.org/html/2611.40946v1#S3.F2).*
+
+Learns a compact planner from paused student rollouts and teacher corrections, then refines it on successful multi-skill executions. The trained planner schedules skills asynchronously so reasoning can overlap robot motion.
+
+[Paper](https://arxiv.org/abs/2611.40946)
+
+[Project](https://research.beingbeyond.com/ra-rt)
+
+### CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation
+
+**First release:** 2026-11-30
+
+![CaAP Figure 2: Keeps scene and program state when execution needs intervention.](assets/papers/caap.png)
+
+*Pianran Huang et al., CaAP, Figure 2. [Figure source](https://arxiv.org/html/2611.40563v1#S2.F2).*
+
+Keeps scene and program state when execution needs intervention. Between trials, LoreCraft converts aligned successes and failures into reusable lessons and executable tools for the next attempt.
+
+[Paper](https://arxiv.org/abs/2611.40563)
+
+[Project](https://hollow2003.github.io/CaAP-ProjectPage/)
+
+### Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware
+
+**First release:** 2026-11-29
+
+![HardwareRSI Figure 2: Uses manipulation failures to redesign the robot’s mechanisms and sensor placement, alongside retained control code and notes.](assets/papers/hardware-rsi.png)
+
+*Yida Yang et al., HardwareRSI, Figure 2. [Figure source](https://arxiv.org/html/2611.39816v1#S1.F2).*
+
+Uses manipulation failures to redesign the robot’s mechanisms and sensor placement, alongside retained control code and notes. Revised designs are tested in later attempts and reused across related tasks.
+
+[Paper](https://arxiv.org/abs/2611.39816)
+
+### EmbodiedBrain: 3D Visual Harness for Embodied Agents
+
+**First release:** 2026-11-29
+
+![EmbodiedBrain Figure 3: Maintains a visualized spatial memory bank that the model can edit while acting.](assets/papers/embodiedbrain.png)
+
+*Xinze Du et al., EmbodiedBrain, Figure 3. [Figure source](https://arxiv.org/html/2611.39655v1#S2.F3).*
+
+Maintains a visualized spatial memory bank that the model can edit while acting. Scene geometry and accumulated scene knowledge persist across goals, while task-local records reset for the next task.
+
+[Paper](https://arxiv.org/abs/2611.39655)
+
+[Project](https://aim-uofa.github.io/EmbodiedBrain/)
+
+### Grounded Recursive Self-Improvement of Robot Agents
+
+**First release:** 2026-11-29
+
+![Grounded RSI Figure 2: Rewrites a frozen robot agent’s text harness using facts grounded in its own measurements.](assets/papers/grounded-rsi.png)
+
+*Zhanjiang Yang et al., Grounded RSI, Figure 2. [Figure source](https://arxiv.org/html/2611.39595v2#S1.F2).*
+
+Rewrites a frozen robot agent’s text harness using facts grounded in its own measurements. Static checks and paired validation decide which revisions are kept before testing transfer to unseen task families.
+
+[Paper](https://arxiv.org/abs/2611.39595)
+
+### Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation
+
+**First release:** 2026-11-29
+
+![Demo2Skill Figure 1: Reconstructs an interactive simulation from a human demonstration and repairs geometry, dynamics and robot motion through simulated tests.](assets/papers/demo2skill.png)
+
+*Zijian Xiao et al., Demo2Skill, Figure 1. [Figure source](https://arxiv.org/html/2611.39453v1#S0.F1).*
+
+Reconstructs an interactive simulation from a human demonstration and repairs geometry, dynamics and robot motion through simulated tests. Verified programs become reusable dexterous skills and training trajectories for downstream policies.
+
+[Paper](https://arxiv.org/abs/2611.39453)
+
+[Project](https://orangerangeangenge.github.io/Demo2Skill/)
+
+### ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video
+
+**First release:** 2026-11-29
+
+![ATLAS Figure 3: Adapts humanoid motion from one human video using learned corrections from robot execution.](assets/papers/atlas.png)
+
+*Junli Ren et al., ATLAS, Figure 3. [Figure source](https://arxiv.org/html/2611.39194v1#S2.F3).*
+
+Adapts humanoid motion from one human video using learned corrections from robot execution. A slower agent also revises scene grounding and outcome checks, retaining experience across episodes within a task session.
+
+[Paper](https://arxiv.org/abs/2611.39194)
+
+[Project](https://atlas-humanoid.github.io/)
 
 ### RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving
 
@@ -31,6 +253,58 @@ Links robot execution feedback to reusable memory and tested harness revisions. 
 [Paper](https://arxiv.org/abs/2611.39431) · [Code](https://github.com/RoboAgentLab/RoboAgentLab)
 
 [Data](https://huggingface.co/RoboAgentLab/datasets) · [Project](https://roboagentlab.github.io/)
+
+### Structuring Robotic Harnesses Through Adversarial and Collaborative Play
+
+**First release:** 2026-11-27
+
+![RALLY Figure 1: Pairs a robot coding agent with another agent that proposes adversarial scenes or related tasks.](assets/papers/rally.png)
+
+*Hanjun Yoo et al., RALLY, Figure 1. [Figure source](https://arxiv.org/pdf/2611.37676v1#page=1).*
+
+Pairs a robot coding agent with another agent that proposes adversarial scenes or related tasks. Rollout failures refine a shared code policy, which is then frozen for deployment and transfer.
+
+[Paper](https://arxiv.org/abs/2611.37676)
+
+[Project](https://rally-robot.github.io/)
+
+### Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents
+
+**First release:** 2026-11-27
+
+![Predictive Code World Figure 2: Makes a robot coding agent write an executable world model before its skill.](assets/papers/pcw.png)
+
+*Ge Wang et al., Predictive Code World, Figure 2. [Figure source](https://arxiv.org/html/2611.36808v1#S2.F2).*
+
+Makes a robot coding agent write an executable world model before its skill. Development rollouts improve both programs, while injected faults certify which predictions may trigger recovery during deployment.
+
+[Paper](https://arxiv.org/abs/2611.36808)
+
+### RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies
+
+**First release:** 2026-11-27
+
+![RoboMite Figure 2: Tests whether experience from earlier manipulation tasks helps with later tasks whose instructions arrive sequentially.](assets/papers/robomite.png)
+
+*Shilin Ma et al., RoboMite, Figure 2. [Figure source](https://arxiv.org/html/2611.37041v1#S3.F2).*
+
+Tests whether experience from earlier manipulation tasks helps with later tasks whose instructions arrive sequentially. Its baselines include reusable skills evolved offline from execution feedback and frozen before evaluation.
+
+[Paper](https://arxiv.org/abs/2611.37041)
+
+### LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?
+
+**First release:** 2026-11-26
+
+![LEAF Figure 1: Separates learning from a robot’s failures from success gained by simply trying again.](assets/papers/leaf.png)
+
+*Yuxiang Xie et al., LEAF, Figure 1. [Figure source](https://arxiv.org/pdf/2611.36670v1#page=2).*
+
+Separates learning from a robot’s failures from success gained by simply trying again. Controlled traps and memory-free retries test whether retained experience improves diagnosis and recovery across attempts.
+
+[Paper](https://arxiv.org/abs/2611.36670)
+
+[Data](https://huggingface.co/datasets/COCOMatrix/LEAF-Bench) · [Project](https://peter-cuhk.github.io/LEAF/)
 
 ### Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
 
@@ -98,7 +372,7 @@ Grounds failure diagnosis in measured action effects and admits a discovered ski
 
 [Paper](https://arxiv.org/abs/2611.33560) · [Code](https://github.com/lmsdss/Skeptic)
 
-[Project](https://wenfangsun.cn/Skeptic/)
+[Project](https://wenfangsun.com/Skeptic/)
 
 ### DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering
 
@@ -436,7 +710,7 @@ Makes a frozen VLA geometrically steerable and exposes predicted motion for agen
 
 *Jiaming Tang et al., PEAR technical report, Figure 1. [Figure source](https://arxiv.org/html/2611.18562v1#S0.F1).*
 
-Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. The release adds PEAR-Fast checkpoints, a length-penalty training recipe and RTX PRO 6000 deployment support.
+Uses simulated robot-task success to improve a reasoning policy through reinforcement learning. PEAR-Fast checkpoints have been withdrawn for retraining; the training recipes remain available.
 
 [Paper](https://arxiv.org/abs/2611.18562) · [Code](https://github.com/mit-han-lab/pear)
 
@@ -910,7 +1184,7 @@ Keeps revisable user and scene memory for personalized robot assistance. Reflect
 
 *SenseNova et al., embodied-intelligence report, Figure 2. [Figure source](https://arxiv.org/html/2610.22471v2#S2.F2).*
 
-Studies how training-set experience becomes frozen knowledge packages for robot control. Related RoboRSI-27B resources cover model–harness co-evolution, RoboDojo reproduction tools and GGUF weights for llama.cpp. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
+Studies how training-set experience becomes frozen knowledge packages for robot control. Related releases now include 27B and 9B policies, model–harness co-evolution tools and GGUF weights. [RoboDojo-Sim Agent (Separate; w/o Open) Unranked* · Score 57.10 · Success 49.17% (2026-12-02).](https://robodojo-benchmark.com/leaderboard?bench=sim#agent)
 
 [Paper](https://arxiv.org/abs/2610.22471) · [Code](https://github.com/OpenSenseNova/SenseNova-RoboRSI)
 

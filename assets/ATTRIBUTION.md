@@ -978,3 +978,213 @@ All figures are authentic method/overview figures from the linked official paper
 - Source and original figure: https://cleo.blog/#pf
 - Extraction: static browser capture of the author HTML method figure only, at a 1600×1100 viewport and device scale 2, using author-provided video posters. Original images, labels, arrows and caption are unchanged; no redrawing.
 - Rights: no explicit figure-reuse license is declared on the author page. Copyright remains with the original authors; the catalogue MIT license does not relicense this figure.
+
+## activemoma
+
+- File: [activemoma.png](papers/activemoma.png)
+- Paper: [ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation](https://arxiv.org/abs/2612.03729)
+- Credit: Lin Qian, Yuehao Huang, Xinhai Li, Xiaotao Zhang, Xuanrui Cui, Hujun Yin, Chenjia Bai, Xuelong Li, ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation, Figure 3.
+- Source: https://arxiv.org/html/2612.03729v1#S3.F3
+- Original asset: https://arxiv.org/html/2612.03729v1/overview.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## embodievo
+
+- File: [embodievo.png](papers/embodievo.png)
+- Paper: [EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents](https://arxiv.org/abs/2612.03276)
+- Credit: Zhifeng Gu, Ying Chen, Zhe Hu, Rui Jiang, Zhengjie Zhang, Lei Yi, Wenwei Zhang, Yixiao Ge, Bing Wang, EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents, Figure 2.
+- Source: https://arxiv.org/html/2612.03276v1#S2.F2
+- Original asset: https://arxiv.org/html/2612.03276v1/framework.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## opd-physical
+
+- File: [opd-physical.png](papers/opd-physical.png)
+- Paper: [On-Policy Distillation for Compact VLM Planners in Physical Harnesses](https://arxiv.org/abs/2612.03077)
+- Credit: Junhong Li, Yifan Niu, Han Xiao, Dongyi Liu, Chen Zhang, Yan Zhou, Jia Li, On-Policy Distillation for Compact VLM Planners in Physical Harnesses, Figure 2.
+- Source: https://arxiv.org/html/2612.03077v1#S3.F2
+- Original asset: https://arxiv.org/html/2612.03077v1/fig/direct_opd_forward.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## neso
+
+- File: [neso.png](papers/neso.png)
+- Paper: [Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning](https://arxiv.org/abs/2612.02557)
+- Credit: Kehan Li, Kun Xiang, Zesen Cheng, Pengchong Qiao, Minghao Zhu, Bohan Hou, Xin Li, Minghua Zeng, Siteng Huang, Yaxi Zhao, Xu Wang, Siheng Li, Chengju Liu, Jianfei Yang, Deli Zhao, Mingxiu Chen, Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning, Figure 3.
+- Source: https://arxiv.org/html/2612.02557v1#S2.F3
+- Original asset: https://arxiv.org/html/2612.02557v1/training-pipeline.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## gigaevo-robotics
+
+- File: [gigaevo-robotics.png](papers/gigaevo-robotics.png)
+- Paper: [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290)
+- Credit: Egor Cherepanov, Nikita Kachaev, Aleksandr Ermakov, Aleksei Staroverov, Anatoly Onishchenko, Damir Shodiev, Artem Pshenitsyn, Andrei Spiridonov, Konstantin Soshin, Alexander Krapukhin, Viktoriia Zinkovich, Victoria Smirnova, Vlad Shakhuro, Dmitry Yudin, Aleksandr I. Panov, Alexey K. Kovalev, Tatiana Zemskova, GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots, Figure 1.
+- Source: https://arxiv.org/html/2612.02290v1#S0.F1
+- Original asset: https://arxiv.org/html/2612.02290v1/visual-abstract.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## kard
+
+- File: [kard.png](papers/kard.png)
+- Paper: [KnowinAgent-for-RoboDojo Technical Report](https://arxiv.org/abs/2612.01893)
+- Credit: Chunyang Zhang, Chenxu Wang, Yehang Zhang, Haojian Huang, Wenqian Li, Dan Qiao, Zhenqiu Zhou, Ruize Gao, Binghui Xie, Peiran Dong, Yingjie Xu, Leyi Wu, Bohan Zhou, Shiyuan Deng, Haozhi Wang, Han Yang, Chunchun Yang, Yangkai Wei, Tianyi Zhang, Kaiwen Zhou, Zexi Li, Yinchuan Li, KnowinAgent-for-RoboDojo Technical Report, Figure 2.
+- Source: https://arxiv.org/pdf/2612.01893v1#page=4
+- Original asset: https://arxiv.org/pdf/2612.01893v1#page=4
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Rendered only Figure 2 from the original arXiv v1 PDF page 4 at 216 dpi, rectangle (77, 55, 539, 304) PDF points. No redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## scar
+
+- File: [scar.png](papers/scar.png)
+- Paper: [SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation](https://arxiv.org/abs/2612.01225)
+- Credit: Zhifeng Rao, Xiaoyu Guo, Bo Ren, Zhen Tian, Min Wang, Mingkai Zheng, SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation, Figure 2.
+- Source: https://arxiv.org/html/2612.01225v1#S2.F2
+- Original asset: https://arxiv.org/html/2612.01225v1/figure_04.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## touchmem
+
+- File: [touchmem.png](papers/touchmem.png)
+- Paper: [TouchMem: Improving Embodied Coding Agents with Tactile Memory](https://arxiv.org/abs/2612.01109)
+- Credit: Jizhong Li, Mufan Shi, Nan Min, DaLi Zhou, Shunlin Lu, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang, TouchMem: Improving Embodied Coding Agents with Tactile Memory, Figure 2.
+- Source: https://arxiv.org/html/2612.01109v1#S3.F2
+- Original asset: https://arxiv.org/html/2612.01109v1/fig02_memory_architecture.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## harness2
+
+- File: [harness2.png](papers/harness2.png)
+- Paper: [Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation](https://arxiv.org/abs/2611.41846)
+- Credit: Zekai Li, Jiayi Yu, Jinlu Zhang, Leyao Wei, Xinze Liu, Zekun Qi, Yuxuan Wan, Luyang Niu, Sikai Liang, Ruixi Yu, Xuchuan Chen, Zhuo Cao, Dairu Liu, Yintianrun Zhang, YingSheng Zhang, He Wang, Yizhou Wang, Li Yi, Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation, Figure 2.
+- Source: https://arxiv.org/html/2611.41846v2#S3.F2
+- Original asset: https://arxiv.org/html/2611.41846v2/pipeline-arxiv.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## ra-rt
+
+- File: [ra-rt.png](papers/ra-rt.png)
+- Paper: [RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling](https://arxiv.org/abs/2611.40946)
+- Credit: Chi Zhang, Shumin Meng, Yingge Xie, Xiao Long, Zhaoxi Chen, Wanpeng Zhang, Sipeng Zheng, Zongqing Lu, RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling, Figure 2.
+- Source: https://arxiv.org/html/2611.40946v1#S3.F2
+- Original asset: https://arxiv.org/html/2611.40946v1/method_learning_v8_avg80.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## caap
+
+- File: [caap.png](papers/caap.png)
+- Paper: [CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation](https://arxiv.org/abs/2611.40563)
+- Credit: Pianran Huang, Ziyi Liu, Zhaoxin Luo, Qichen Tan, Jiajie Xu, He Huang, Min Zhang, Zhijun Li, CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation, Figure 2.
+- Source: https://arxiv.org/html/2611.40563v1#S2.F2
+- Original asset: https://arxiv.org/html/2611.40563v1/fig_method.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## hardware-rsi
+
+- File: [hardware-rsi.png](papers/hardware-rsi.png)
+- Paper: [Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware](https://arxiv.org/abs/2611.39816)
+- Credit: Yida Yang, Ao Zhou, Wei He, Guang Chen, Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware, Figure 2.
+- Source: https://arxiv.org/html/2611.39816v1#S1.F2
+- Original asset: https://arxiv.org/html/2611.39816v1/fig2_5p.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## embodiedbrain
+
+- File: [embodiedbrain.png](papers/embodiedbrain.png)
+- Paper: [EmbodiedBrain: 3D Visual Harness for Embodied Agents](https://arxiv.org/abs/2611.39655)
+- Credit: Xinze Du, Haokai Zhang, Chi Zhang, Yunze Zhang, Zichong Shi, Linhao Zhong, Kaijun Wang, Changtao Miao, Chenchen Jing, Yuhang Ding, Liyang Li, Muzhi Zhu, Zhiyue Zhao, Zongze Du, Hao Zhong, Yuling Xi, Hao Chen, Chunhua Shen, EmbodiedBrain: 3D Visual Harness for Embodied Agents, Figure 3.
+- Source: https://arxiv.org/html/2611.39655v1#S2.F3
+- Original asset: https://arxiv.org/html/2611.39655v1/overview.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## grounded-rsi
+
+- File: [grounded-rsi.png](papers/grounded-rsi.png)
+- Paper: [Grounded Recursive Self-Improvement of Robot Agents](https://arxiv.org/abs/2611.39595)
+- Credit: Zhanjiang Yang, Xinan Xu, Grounded Recursive Self-Improvement of Robot Agents, Figure 2.
+- Source: https://arxiv.org/html/2611.39595v2#S1.F2
+- Original asset: https://arxiv.org/html/2611.39595v2/system.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## demo2skill
+
+- File: [demo2skill.png](papers/demo2skill.png)
+- Paper: [Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation](https://arxiv.org/abs/2611.39453)
+- Credit: Zijian Xiao, Jinkun Hao, Yibin Liu, Zipeng Ye, Zilin Zhou, Zihan Gao, Yuchen Xie, Ran Yi, Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation, Figure 1.
+- Source: https://arxiv.org/html/2611.39453v1#S0.F1
+- Original asset: https://arxiv.org/html/2611.39453v1/demo2skill-teaser.png
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## atlas
+
+- File: [atlas.png](papers/atlas.png)
+- Paper: [ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video](https://arxiv.org/abs/2611.39194)
+- Credit: Junli Ren, Kaixiang Yao, Junfeng Long, Tao Huang, Huayi Wang, Yuxiao Chen, Wenhao Ding, Yan Wang, Wenjie Luo, Boris Ivanovic, Ping Luo, Masayoshi Tomizuka, Pieter Abbeel, Marco Pavone, Yuxin Chen, Ran Tian, ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video, Figure 3.
+- Source: https://arxiv.org/html/2611.39194v1#S2.F3
+- Original asset: https://arxiv.org/html/2611.39194v1/atlas_method.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## rally
+
+- File: [rally.png](papers/rally.png)
+- Paper: [Structuring Robotic Harnesses Through Adversarial and Collaborative Play](https://arxiv.org/abs/2611.37676)
+- Credit: Hanjun Yoo, Kelvin Li, Kian Hosseinkhani, Kaito Suzuki, Youngwoon Lee, Ke Li, Trevor Darrell, Roei Herzig, Structuring Robotic Harnesses Through Adversarial and Collaborative Play, Figure 1.
+- Source: https://arxiv.org/pdf/2611.37676v1#page=1
+- Original asset: https://arxiv.org/pdf/2611.37676v1#page=1
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Rendered only Figure 1 from the original arXiv v1 PDF page 1 at 216 dpi, rectangle (62, 187, 552, 431) PDF points. No redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## pcw
+
+- File: [pcw.png](papers/pcw.png)
+- Paper: [Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents](https://arxiv.org/abs/2611.36808)
+- Credit: Ge Wang, Zhixin Mai, Zheng Sun, Mingkai Jia, Ziyue Zhu, Zhen Li, Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents, Figure 2.
+- Source: https://arxiv.org/html/2611.36808v1#S2.F2
+- Original asset: https://arxiv.org/html/2611.36808v1/fig_method_v10.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## robomite
+
+- File: [robomite.png](papers/robomite.png)
+- Paper: [RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies](https://arxiv.org/abs/2611.37041)
+- Credit: Shilin Ma, Mu Lin, Chubin Zhang, Deyi Zhu, Geyi Fan, Jingqi Tian, Changyuan Wang, Xulong Bai, Xuantang Xiong, Yansong Tang, RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies, Figure 2.
+- Source: https://arxiv.org/html/2611.37041v1#S3.F2
+- Original asset: https://arxiv.org/html/2611.37041v1/_data.png
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Original author figure downloaded byte-for-byte from the canonical arXiv HTML; no redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## leaf
+
+- File: [leaf.png](papers/leaf.png)
+- Paper: [LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?](https://arxiv.org/abs/2611.36670)
+- Credit: Yuxiang Xie, Chenyu Zhang, Ho-Jui Fang, Enqiao Lu, Yu-Chiao Huang, Xuanting Ding, Jiaxin Fang, Junqi Jing, Pingyue Sheng, Weikang Wan, Yuxiang Gao, Mengdi Xu, LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?, Figure 1.
+- Source: https://arxiv.org/pdf/2611.36670v1#page=2
+- Original asset: https://arxiv.org/pdf/2611.36670v1#page=2
+- Original license: https://arxiv.org/licenses/nonexclusive-distrib/1.0/
+- Extraction: Rendered only Figure 1 from the original arXiv v1 PDF page 2 at 216 dpi, rectangle (77, 69, 535, 347) PDF points. No redrawing or content changes. The catalogue MIT license does not relicense the figure.
+
+## resoar
+
+- File: [resoar.png](papers/resoar.png)
+- Paper: [ReSOAR: Towards Responsive and Self-organizing Agentic Robot Systems](https://arxiv.org/abs/2612.02952)
+- Credit: Jan Stiefel, Arthur Alleaume, Jonathan Allen, Qi Wu, Brendan Tidd, Jiajun Liu, ReSOAR: Towards Responsive and Self-organizing Agentic Robot Systems, Figure 2.
+- Source: https://arxiv.org/pdf/2612.02952v2#page=2
+- Original asset: https://arxiv.org/pdf/2612.02952v2#page=2
+- Original license: https://creativecommons.org/licenses/by/4.0/
+- Extraction: Rendered only Figure 2 from the original arXiv v2 PDF page 2 at 216 dpi, rectangle (313, 54, 563, 277) PDF points. No redrawing or content changes. The catalogue MIT license does not relicense the figure.
